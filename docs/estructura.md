@@ -1,6 +1,6 @@
 # Estructura de CC-DASRadio
 
-Mapa de la estructura revisada el **11 de noviembre de 2026**. Describe los archivos presentes y su responsabilidad. El proyecto incluye tres microservicios, PostgreSQL, pruebas, contenedores y documentación; incorpora voz en Discord y un reloj común en la API; la prueba audible real se registra aparte de las comprobaciones automatizadas.
+Mapa de la estructura revisada el **11 de noviembre de 2026**, con actualización del estado de entrega el **7 de diciembre de 2026**. Describe los archivos presentes y su responsabilidad. El proyecto incluye tres microservicios, PostgreSQL, pruebas, contenedores y documentación; incorpora voz en Discord y un reloj común en la API; la prueba audible real se registra aparte de las comprobaciones automatizadas.
 
 ## 1. Carpeta de la práctica y repositorio
 
@@ -212,22 +212,22 @@ Solo radio-service accede directamente a estos datos durante la ejecución del p
 ```text
 Código y dependencias bloqueadas
     → Dockerfiles multietapa
-    → imágenes de radio-service y discord-service
-    → Compose: PostgreSQL, API y cliente opcional
+    → imágenes de radio-service, discord-service y web-service
+    → Compose: PostgreSQL, API y web; Discord opcional
 ```
 
 El workflow ci.yml realiza:
 
 1. Validación de los manifiestos Compose.
-2. Lint de ambos Dockerfiles con Hadolint.
+2. Lint de los tres Dockerfiles con Hadolint.
 3. Construcción de las imágenes; la de Discord ejecuta tipos, Biome y pruebas Node.
 4. Ruff y pruebas Python, incluidas las de PostgreSQL real.
-5. Arranque de la API y comprobación de disponibilidad.
+5. Arranque de API y web y comprobación de disponibilidad.
 6. Consulta desde el contenedor cliente a la API sin credenciales Discord.
-7. Prueba de dos oyentes web y audio contra la API y PostgreSQL reales, además de ocho pruebas del lanzador.
+7. Prueba de dos oyentes web y audio contra la API y PostgreSQL reales; también se ejecutan las pruebas del lanzador y del importador.
 8. Limpieza del entorno de pruebas del runner.
 
-**La publicación de imágenes en GHCR sigue pendiente.**
+La entrega del Hito 2 se integró mediante la [PR #22](https://github.com/Wid4er/CC-DASRadio/pull/22). La [CI de main](https://github.com/Wid4er/CC-DASRadio/actions/runs/43602950820) publicó las tres imágenes del commit `6a8107410eed8190c677ab724a7b44011001b5e0`. La [guía GHCR](ghcr.md) documenta sus etiquetas y la comprobación de los paquetes; las versiones publicadas conservan su hash de commit.
 
 ## 8. Estado funcional y ampliaciones pendientes
 
@@ -238,10 +238,10 @@ El workflow ci.yml realiza:
 | Cliente y manejador de /radio now | Implementados; prueba real en Discord confirmada por el usuario el 2026-11-04. |
 | Web y reproducción compartida entre navegadores | Implementadas y verificadas en Firefox; [guía de evaluación](evaluacion-web.md). |
 | Dockerfiles, Compose y CI de validación | Implementados; incluyen web-service. |
-| /radio start y /radio stop | Implementados; comprobar en un canal real. |
-| Voz y reloj compartido | Implementados: reloj en API, AudioPlayer común en Discord; prueba audible real separada. |
+| /radio start y /radio stop | Implementados; pruebas audibles realizadas según confirmación manual del autor el 2026-12-06. |
+| Voz y reloj compartido | Implementados: reloj en API y AudioPlayer común en Discord. La confirmación manual de escucha se documenta por separado de las pruebas automatizadas. |
 | Recuperación desde el punto guardado | Implementada: el cliente obtiene el tiempo actual y prepara Opus desde esa posición. |
-| Publicación GHCR | Pendiente. |
+| Publicación GHCR | Tres imágenes publicadas desde main para la entrega integrada del Hito 2; referencias en la guía GHCR. |
 
 La reproducción de voz pertenece a discord-service; la selección, el reloj y la persistencia pertenecen a radio-service. Los módulos nuevos se detallan en la [guía de reproducción compartida](reproduccion-compartida.md).
 
