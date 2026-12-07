@@ -1,6 +1,6 @@
 # Capturas manuales del laboratorio
 
-Las cuatro capturas fueron tomadas manualmente por el autor en Azure Portal durante la ejecución del laboratorio del 7 de diciembre de 2026. Las operaciones de Terraform y las consultas de contraste se realizaron con asistencia de Codex. Las salidas reales de comandos se conservan por separado y se enlazan a continuación.
+Las cuatro capturas fueron tomadas manualmente en Azure Portal durante la ejecución del laboratorio. Las operaciones de Terraform y las consultas de contraste se realizaron con asistencia de Codex. Las salidas reales de comandos se conservan por separado y se enlazan a continuación.
 
 | Archivo | Pantalla y contenido |
 |---|---|
