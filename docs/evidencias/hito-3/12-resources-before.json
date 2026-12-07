@@ -1,0 +1,52 @@
+[
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-postgres",
+    "type": "Microsoft.Compute/disks"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-private-routes",
+    "type": "Microsoft.Network/routeTables"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-application-routes",
+    "type": "Microsoft.Network/routeTables"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-application-nsg",
+    "type": "Microsoft.Network/networkSecurityGroups"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-private-nsg",
+    "type": "Microsoft.Network/networkSecurityGroups"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-vnet",
+    "type": "Microsoft.Network/virtualNetworks"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-ip",
+    "type": "Microsoft.Network/publicIPAddresses"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-nic",
+    "type": "Microsoft.Network/networkInterfaces"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-vm",
+    "type": "Microsoft.Compute/virtualMachines"
+  },
+  {
+    "location": "spaincentral",
+    "name": "dasradio-h3-os",
+    "type": "Microsoft.Compute/disks"
+  }
+]

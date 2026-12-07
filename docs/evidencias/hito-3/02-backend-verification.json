@@ -1,0 +1,21 @@
+{
+  "lease_during_apply": {
+    "duration": "infinite",
+    "state": "leased",
+    "status": "locked"
+  },
+  "storage_security": {
+    "encryptionKeySource": "Microsoft.Storage",
+    "httpsOnly": true,
+    "publicBlobs": false,
+    "sharedKey": false,
+    "tls": "TLS1_2"
+  },
+  "versioning": {
+    "softDelete": true,
+    "versioning": true
+  },
+  "container": {
+    "publicAccess": null
+  }
+}

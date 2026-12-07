@@ -1,0 +1,11 @@
+azurerm_resource_group.workload: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg]
+module.network.azurerm_virtual_network.radio: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet]
+
+Changes to Outputs:
+  - resource_group_name = "dasradio-h3-rg" -> null
+  - vm_name             = "dasradio-h3-vm" -> null
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+
+Destroy complete! Resources: 0 destroyed.

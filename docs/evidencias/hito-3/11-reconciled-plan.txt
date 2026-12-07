@@ -1,0 +1,24 @@
+Acquiring state lock. This may take a few moments...
+azurerm_resource_group.workload: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg]
+module.network.azurerm_route_table.private: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/routeTables/dasradio-h3-private-routes]
+module.network.azurerm_route_table.application: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/routeTables/dasradio-h3-application-routes]
+module.network.azurerm_network_security_group.private: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/networkSecurityGroups/dasradio-h3-private-nsg]
+module.persistence.azurerm_managed_disk.postgres: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/disks/dasradio-h3-postgres]
+module.network.azurerm_network_security_group.application: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/networkSecurityGroups/dasradio-h3-application-nsg]
+module.network.azurerm_virtual_network.radio: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet]
+module.network.azurerm_subnet.application: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/application]
+module.network.azurerm_subnet.private: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/private]
+module.network.azurerm_subnet_route_table_association.private: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/private]
+module.network.azurerm_subnet_network_security_group_association.private: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/private]
+module.network.azurerm_subnet_network_security_group_association.application: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/application]
+module.network.azurerm_subnet_route_table_association.application: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/application]
+module.compute.azurerm_public_ip.radio: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/publicIPAddresses/dasradio-h3-ip]
+module.compute.azurerm_network_interface.radio: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/networkInterfaces/dasradio-h3-nic]
+module.compute.azurerm_linux_virtual_machine.radio: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/virtualMachines/dasradio-h3-vm]
+module.persistence.azurerm_virtual_machine_data_disk_attachment.postgres: Refreshing state... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/virtualMachines/dasradio-h3-vm/dataDisks/dasradio-h3-postgres]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...

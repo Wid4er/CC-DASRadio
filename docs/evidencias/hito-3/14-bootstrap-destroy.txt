@@ -1,0 +1,21 @@
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  - backend = {
+      - container_name       = "tfstate"
+      - key                  = "hito3.tfstate"
+      - resource_group_name  = "dasradio-h3-state-rg"
+      - storage_account_name = "<CUENTA_ESTADO>"
+    } -> null
+azurerm_storage_container.state: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg/providers/Microsoft.Storage/storageAccounts/<CUENTA_ESTADO>/blobServices/default/containers/tfstate]
+azurerm_storage_container.state: Destruction complete after 1s
+azurerm_role_assignment.state_operator: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg/providers/Microsoft.Storage/storageAccounts/<CUENTA_ESTADO>/providers/Microsoft.Authorization/roleAssignments/<UUID>]
+azurerm_role_assignment.state_operator: Destruction complete after 7s
+azurerm_storage_account.state: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg/providers/Microsoft.Storage/storageAccounts/<CUENTA_ESTADO>]
+azurerm_storage_account.state: Destruction complete after 2s
+azurerm_resource_group.state: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg]
+azurerm_resource_group.state: Still destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg, 00m10s elapsed]
+azurerm_resource_group.state: Still destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg, 00m20s elapsed]
+azurerm_resource_group.state: Destruction complete after 26s
+
+Destroy complete! Resources: 4 destroyed.

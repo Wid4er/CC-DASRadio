@@ -2,6 +2,18 @@
 
 Plataforma de radio musical automática para Discord. Una emisora selecciona aleatoriamente canciones de su catálogo y comparte la misma reproducción entre los servidores conectados.
 
+## Guía de corrección por hitos
+
+El README conserva los apartados de definición, arquitectura, API REST, NIST y gestión del Hito 1 y las instrucciones y referencias de ejecución del Hito 2. Cada hito añade su documentación y sus evidencias.
+
+| Hito | Material para corregir | Versión de referencia |
+|---|---|---|
+| **Hito 1 — Definición y arquitectura** | Apartados de dominio, casos de uso, arquitectura, API REST, NIST e impacto económico de este README; [casos de uso y requisitos](docs/casos-de-uso.md), [NIST](docs/nist.md) y [backlog](docs/backlog.md). | [Entrega integrada mediante PR #12](https://github.com/Wid4er/CC-DASRadio/tree/55c2c8e54b07857b4f50999aa83585ea186d1c3d). |
+| **Hito 2 — Contenedores, entorno local y CI** | [Plan y entregables](docs/hito-2.md), Dockerfiles, [Compose](compose.yaml), [arranque y pruebas](docs/desarrollo-local.md), [evaluación web](docs/evaluacion-web.md), [voz](docs/reproduccion-compartida.md) e [imágenes GHCR](docs/ghcr.md). | [Entrega integrada mediante PR #22](https://github.com/Wid4er/CC-DASRadio/tree/6a8107410eed8190c677ab724a7b44011001b5e0). La confirmación manual posterior se identifica con su fecha en la documentación actual. |
+| **Hito 3 — Infraestructura y Reconciler** | [Requisitos y alcance](docs/hito-3.md), [Terraform modular y procedimiento](infra/terraform/README.md), [capturas del portal y trazas del experimento](docs/evidencias/hito-3/capturas/README.md). | [Entrega y verificación del Hito 3: #23](https://github.com/Wid4er/CC-DASRadio/issues/23). |
+
+El **Hito 3** incorpora [infraestructura modular en Azure for Students](docs/hito-3.md): red, VM para contenedores, disco persistente y estado remoto. La [guía Terraform](infra/terraform/README.md) explica cómo reproducir el laboratorio. El [experimento Reconciler con capturas y trazas](docs/evidencias/hito-3/capturas/README.md) documenta el despliegue, el cambio manual desde Azure Portal, su detección y corrección con Terraform y la eliminación final de la carga y del backend.
+
 El nombre acordado es **CC-DASRadio**. El Hito 1 de definición y arquitectura está cerrado. El **Hito 2: empaquetado, entorno local e integración continua** tiene un primer incremento con API, PostgreSQL, un cliente Discord y una web de escucha compartida sin credenciales externas. La [guía de desarrollo local](docs/desarrollo-local.md) explica cómo arrancar, configurar el bot y ejecutar las pruebas. El [plan del Hito 2](docs/hito-2.md) recoge el resto del trabajo; la [guía de reproducción compartida](docs/reproduccion-compartida.md) documenta el reloj central y los comandos de voz, distinguiendo implementación y prueba audible real.
 
 La reproducción tolera cinco segundos de desfase sin rebobinar. El proveedor introduce cinco segundos de silencio entre canciones para preparar y volver a anclar los clientes a la siguiente pista; véase la [guía de reproducción](docs/reproduccion-compartida.md).
@@ -238,6 +250,8 @@ Referencias de diseño:
 
 ## Entorno de referencia para el Hito 1
 
+Este apartado y el encuadre NIST siguiente conservan el entorno de referencia definido en el Hito 1. La evolución de infraestructura en Azure se documenta por separado en el [Hito 3](docs/hito-3.md).
+
 El entorno previsto es un servidor doméstico del autor, donde los dos microservicios y PostgreSQL se desplegarán mediante Docker y Docker Compose. No se ha contratado ni seleccionado un proveedor comercial como Azure. En este hito se documenta el entorno; su implementación se reserva para hitos posteriores.
 
 Este entorno permite probar servicios separados, comunicación por red y almacenamiento persistente. Docker por sí solo no acredita todas las características NIST de una nube: el autoservicio de recursos, la medición y los mecanismos de elasticidad deben explicarse como capacidades previstas o limitaciones. El servidor tiene recursos físicos limitados; no se promete elasticidad automática ni sincronización perfecta por añadir contenedores.
@@ -288,7 +302,7 @@ Están preparadas la [plantilla de historia de usuario](.github/ISSUE_TEMPLATE/u
 
 El [backlog](docs/backlog.md) contiene ocho historias como Issues reales, con la etiqueta user-story, criterios de aceptación y tareas técnicas. Las [tres tareas del Hito 1](https://github.com/Wid4er/CC-DASRadio/milestone/1) se agrupan en su milestone de definición y gestión. Las historias de funcionalidad permanecen abiertas hasta verificar sus criterios completos, aunque el Hito 2 ya implementa parte de ellas.
 
-El [Project CC-DASRadio](https://github.com/users/Wid4er/projects/1/views/2) está activo con diecinueve Issues, una vista agrupada por Milestone y los estados Backlog, Ready, In Progress, In Review y Done. Conserva ocho historias funcionales abiertas y tres tareas cerradas del Hito 1. Las ocho tareas técnicas del [Hito 2](https://github.com/Wid4er/CC-DASRadio/milestone/2) enlazan esas historias sin duplicarlas.
+El [Project CC-DASRadio](https://github.com/users/Wid4er/projects/1/views/2) está activo con veinte Issues, una vista agrupada por Milestone y los estados Backlog, Ready, In Progress, In Review y Done. Conserva ocho historias funcionales abiertas y tres tareas cerradas del Hito 1. Las ocho tareas técnicas del [Hito 2](https://github.com/Wid4er/CC-DASRadio/milestone/2) enlazan esas historias sin duplicarlas. La [tarea #23](https://github.com/Wid4er/CC-DASRadio/issues/23) agrupa la entrega del [Hito 3](https://github.com/Wid4er/CC-DASRadio/milestone/3).
 
 La [PR #12](https://github.com/Wid4er/CC-DASRadio/pull/12) integró en main la documentación y las plantillas del Hito 1. Las historias funcionales no se cierran por entregar documentación.
 

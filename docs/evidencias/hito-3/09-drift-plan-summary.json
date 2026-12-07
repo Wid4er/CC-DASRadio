@@ -1,0 +1,11 @@
+{
+  "plan_exit_code": 2,
+  "resource": "module.compute.azurerm_linux_virtual_machine.radio",
+  "actions": [
+    "update"
+  ],
+  "tag_before": "manual-change",
+  "tag_after": "desired",
+  "replacements": 0,
+  "other_changes": 0
+}

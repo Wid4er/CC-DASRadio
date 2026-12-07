@@ -1,0 +1,16 @@
+Plan: 0 to add, 0 to change, 17 to destroy.
+
+Changes to Outputs:
+  - public_ip           = "<IP_VM>" -> null
+  - resource_group_name = "dasradio-h3-rg" -> null
+  - ssh_command         = "ssh dasradio@<IP_VM>" -> null
+  - vm_name             = "dasradio-h3-vm" -> null
+  - web_tunnel_command  = "ssh -N -L 8080:127.0.0.1:8080 dasradio@<IP_VM>" -> null
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to:
+<CARPETA_LOCAL>/.hito3-setup/evidence/capturas-2026-12-07/14-workload-destroy-plan.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "<CARPETA_LOCAL>/.hito3-setup/evidence/capturas-2026-12-07/14-workload-destroy-plan.tfplan"

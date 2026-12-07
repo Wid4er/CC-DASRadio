@@ -46,11 +46,21 @@ Estas tareas se asocian al milestone del Hito 1. Las historias de funcionalidad 
 
 Las tareas tienen criterios de aceptación, checklist técnico y etiqueta hito-2. Enlazan las historias originales cuando corresponde; completarlas no cierra automáticamente esas historias. H2-00 se entrega mediante la PR #21. La PR #22 incorpora el incremento ejecutable y enlaza las tareas #14–#20. Los estados actuales y evidencias de cierre se consultan en los issues y el Project.
 
+## Entregables del Hito 3
+
+[Milestone Hito 3 — Infraestructura como código y Reconciler](https://github.com/Wid4er/CC-DASRadio/milestone/3). El [plan del hito](hito-3.md) enlaza el código, el procedimiento y las evidencias del laboratorio.
+
+| Tarea técnica | Issue |
+|---|---|
+| H3-01: Aprovisionar Azure con Terraform y verificar el patrón Reconciler | [#23](https://github.com/Wid4er/CC-DASRadio/issues/23) |
+
+La tarea reúne infraestructura modular, estado remoto, cambio manual desde Azure Portal, observación y reconciliación, y verificación de destrucción. La publicación y el cierre se vinculan a su PR y a la CI del commit final. La prueba funcional de la radio en Azure con el catálogo personal se ha aparcado por decisión del autor.
+
 ## Tablero
 
-[Project CC-DASRadio — Hito 1 y backlog](https://github.com/users/Wid4er/projects/1/views/2).
+[Project CC-DASRadio — Backlog y entregas por hito](https://github.com/users/Wid4er/projects/1/views/2).
 
-El tablero tiene diecinueve Issues y una tabla agrupada por Milestone, con Status. Las ocho historias originales siguen abiertas en Backlog; las tres tareas del Hito 1 están cerradas en Done. Las ocho tareas técnicas del Hito 2 se agrupan en su propio milestone. Las historias originales todavía no tienen milestone asignado: su cierre se evaluará según sus criterios completos.
+El tablero tiene veinte Issues y una tabla agrupada por Milestone, con Status. Las ocho historias originales siguen abiertas en Backlog; las tres tareas del Hito 1 están cerradas en Done. Las ocho tareas técnicas del Hito 2 y la tarea del Hito 3 se agrupan en sus respectivos milestones. Las historias originales todavía no tienen milestone asignado: su cierre se evaluará según sus criterios completos.
 
 Estados disponibles: Backlog, Ready, In Progress, In Review y Done. La [PR #12](https://github.com/Wid4er/CC-DASRadio/pull/12) entrega documentación y plantillas y vincula el cierre de las tareas H1 a su integración. No se cierran historias de funcionalidad por documentarlas.
 

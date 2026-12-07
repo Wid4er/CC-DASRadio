@@ -2,6 +2,8 @@
 
 Mapa de la estructura revisada el **11 de noviembre de 2026**, con actualización del estado de entrega el **7 de diciembre de 2026**. Describe los archivos presentes y su responsabilidad. El proyecto incluye tres microservicios, PostgreSQL, pruebas, contenedores y documentación; incorpora voz en Discord y un reloj común en la API; la prueba audible real se registra aparte de las comprobaciones automatizadas.
 
+Los apartados 1 a 10 conservan el mapa de la aplicación del Hito 2. El apartado 11 añade la infraestructura del Hito 3 y sus evidencias.
+
 ## 1. Carpeta de la práctica y repositorio
 
 ```text
@@ -229,6 +231,8 @@ El workflow ci.yml realiza:
 
 La entrega del Hito 2 se integró mediante la [PR #22](https://github.com/Wid4er/CC-DASRadio/pull/22). La [CI de main](https://github.com/Wid4er/CC-DASRadio/actions/runs/43602950820) publicó las tres imágenes del commit `6a8107410eed8190c677ab724a7b44011001b5e0`. La [guía GHCR](ghcr.md) documenta sus etiquetas y la comprobación de los paquetes; las versiones publicadas conservan su hash de commit.
 
+El Hito 3 añade el job `terraform`: comprueba formato, valida carga y bootstrap y ejecuta seis planes simulados sin credenciales de Azure. La publicación desde main depende de `validate` y `terraform`; se conserva el control de la aplicación descrito anteriormente.
+
 ## 8. Estado funcional y ampliaciones pendientes
 
 | Parte | Estado que refleja este código |
@@ -260,3 +264,25 @@ La reproducción de voz pertenece a discord-service; la selección, el reloj y l
 ## 10. Proveedor de la emisora y clientes
 
 [La guía web](evaluacion-web.md) detalla las sesiones, el reloj compartido y las pruebas. El proveedor calcula el reloj, selecciona y guarda el progreso; las pestañas y el bot no avanzan por separado. El token interno nunca se entrega al navegador. Web y Discord consumen el mismo estado en directo. La prueba de escucha real en canales Discord se distingue de la integración automatizada.
+
+## 11. Infraestructura y evidencias del Hito 3
+
+```text
+infra/
+├── compose.azure.yaml         # Imágenes GHCR por SHA y enlace del disco de datos.
+└── terraform/
+    ├── bootstrap/             # Blob Storage privado y permisos del estado remoto.
+    ├── modules/network/       # VNet, subredes, NSG y tablas de rutas.
+    ├── modules/compute/       # VM, NIC, IP y preparación de Docker con cloud-init.
+    ├── modules/persistence/   # Disco de datos y conexión a la VM.
+    └── tests/                 # Seis planes simulados sin acceso a Azure.
+docs/
+├── hito-3.md                  # Correspondencia con requisitos y alcance.
+└── evidencias/hito-3/
+    ├── ejecucion.md           # Sesión del 6 de diciembre: pruebas reales por CLI.
+    └── capturas/README.md     # Sesión del 7 de diciembre: portal, trazas y cierre.
+```
+
+La [guía Terraform](../infra/terraform/README.md) explica el ciclo de vida de carga y backend. El [registro del portal](evidencias/hito-3/capturas/README.md) contiene el cambio manual de etiqueta, observación, reconciliación y verificación de destrucción. La [tarea #23](https://github.com/Wid4er/CC-DASRadio/issues/23) pertenece al milestone Hito 3 y al Project existente.
+
+La infraestructura prepara el host para contenedores. El despliegue funcional de los servicios en Azure y la transferencia del catálogo personal se han aparcado; el entorno local del Hito 2 conserva sus instrucciones y su Compose.

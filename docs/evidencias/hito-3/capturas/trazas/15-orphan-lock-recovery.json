@@ -1,0 +1,7 @@
+{
+  "previous_process_exit_code": 143,
+  "no_active_terraform_processes": true,
+  "lock_belongs_to_interrupted_apply": true,
+  "force_unlock_exit_code": 0,
+  "locking_disabled": false
+}

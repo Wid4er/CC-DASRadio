@@ -1,0 +1,57 @@
+Plan: 0 to add, 0 to change, 17 to destroy.
+
+Changes to Outputs:
+  - public_ip           = "<IP_VM>" -> null
+  - resource_group_name = "dasradio-h3-rg" -> null
+  - ssh_command         = "ssh dasradio@<IP_VM>" -> null
+  - vm_name             = "dasradio-h3-vm" -> null
+  - web_tunnel_command  = "ssh -N -L 8080:127.0.0.1:8080 dasradio@<IP_VM>" -> null
+module.persistence.azurerm_virtual_machine_data_disk_attachment.postgres: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/virtualMachines/dasradio-h3-vm/dataDisks/dasradio-h3-postgres]
+module.persistence.azurerm_virtual_machine_data_disk_attachment.postgres: Destruction complete after 6s
+module.persistence.azurerm_managed_disk.postgres: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/disks/dasradio-h3-postgres]
+module.compute.azurerm_linux_virtual_machine.radio: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/virtualMachines/dasradio-h3-vm]
+module.persistence.azurerm_managed_disk.postgres: Still destroying... [id=/subscriptions/<UUID>/disks/dasradio-h3-postgres, 00m10s elapsed]
+module.compute.azurerm_linux_virtual_machine.radio: Still destroying... [id=/subscriptions/<UUID>/virtualMachines/dasradio-h3-vm, 00m10s elapsed]
+module.persistence.azurerm_managed_disk.postgres: Destruction complete after 11s
+module.compute.azurerm_linux_virtual_machine.radio: Still destroying... [id=/subscriptions/<UUID>/virtualMachines/dasradio-h3-vm, 00m20s elapsed]
+module.compute.azurerm_linux_virtual_machine.radio: Destruction complete after 22s
+module.compute.azurerm_network_interface.radio: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/networkInterfaces/dasradio-h3-nic]
+module.compute.azurerm_network_interface.radio: Destruction complete after 2s
+module.compute.azurerm_public_ip.radio: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/publicIPAddresses/dasradio-h3-ip]
+module.compute.azurerm_public_ip.radio: Still destroying... [id=/subscriptions/<UUID>/publicIPAddresses/dasradio-h3-ip, 00m10s elapsed]
+module.compute.azurerm_public_ip.radio: Destruction complete after 11s
+module.network.azurerm_subnet_network_security_group_association.application: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/application]
+module.network.azurerm_subnet_route_table_association.private: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/private]
+module.network.azurerm_subnet_network_security_group_association.private: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/private]
+module.network.azurerm_subnet_route_table_association.application: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/application]
+module.network.azurerm_subnet_network_security_group_association.private: Destruction complete after 4s
+module.network.azurerm_network_security_group.private: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/networkSecurityGroups/dasradio-h3-private-nsg]
+module.network.azurerm_subnet_route_table_association.application: Destruction complete after 8s
+module.network.azurerm_route_table.application: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/routeTables/dasradio-h3-application-routes]
+module.network.azurerm_subnet_network_security_group_association.application: Still destroying... [id=/subscriptions/<UUID>/dasradio-h3-vnet/subnets/application, 00m10s elapsed]
+module.network.azurerm_subnet_route_table_association.private: Still destroying... [id=/subscriptions/<UUID>/dasradio-h3-vnet/subnets/private, 00m10s elapsed]
+module.network.azurerm_subnet_route_table_association.private: Destruction complete after 11s
+module.network.azurerm_route_table.private: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/routeTables/dasradio-h3-private-routes]
+module.network.azurerm_subnet.private: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/private]
+module.network.azurerm_network_security_group.private: Destruction complete after 9s
+module.network.azurerm_route_table.private: Destruction complete after 3s
+module.network.azurerm_subnet_network_security_group_association.application: Destruction complete after 15s
+module.network.azurerm_subnet.application: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet/subnets/application]
+module.network.azurerm_network_security_group.application: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/networkSecurityGroups/dasradio-h3-application-nsg]
+module.network.azurerm_network_security_group.application: Destruction complete after 3s
+module.network.azurerm_route_table.application: Destruction complete after 9s
+module.network.azurerm_subnet.private: Still destroying... [id=/subscriptions/<UUID>/dasradio-h3-vnet/subnets/private, 00m10s elapsed]
+module.network.azurerm_subnet.application: Still destroying... [id=/subscriptions/<UUID>/dasradio-h3-vnet/subnets/application, 00m10s elapsed]
+module.network.azurerm_subnet.private: Destruction complete after 15s
+module.network.azurerm_subnet.application: Still destroying... [id=/subscriptions/<UUID>/dasradio-h3-vnet/subnets/application, 00m20s elapsed]
+module.network.azurerm_subnet.application: Destruction complete after 22s
+module.network.azurerm_virtual_network.radio: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Network/virtualNetworks/dasradio-h3-vnet]
+module.network.azurerm_virtual_network.radio: Still destroying... [id=/subscriptions/<UUID>/virtualNetworks/dasradio-h3-vnet, 00m10s elapsed]
+module.network.azurerm_virtual_network.radio: Destruction complete after 10s
+azurerm_resource_group.workload: Destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg]
+azurerm_resource_group.workload: Still destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg, 00m10s elapsed]
+azurerm_resource_group.workload: Still destroying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg, 00m20s elapsed]
+azurerm_resource_group.workload: Destruction complete after 27s
+Releasing state lock. This may take a few moments...
+
+Destroy complete! Resources: 17 destroyed.
