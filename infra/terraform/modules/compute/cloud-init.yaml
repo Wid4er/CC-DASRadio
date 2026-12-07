@@ -1,0 +1,62 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - ca-certificates
+write_files:
+  - path: /usr/local/sbin/dasradio-prepare-data
+    permissions: '0755'
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      device=''
+      for attempt in $(seq 1 120); do
+        for candidate in /dev/disk/azure/scsi1/lun0 /dev/disk/azure/data/by-lun/0; do
+          if [ -b "$candidate" ]; then device="$candidate"; break; fi
+        done
+        if [ -n "$device" ]; then break; fi
+        sleep 2
+      done
+      test -n "$device" || { echo 'No se encuentra el disco de datos LUN 0' >&2; exit 1; }
+      fs_type="$(blkid -s TYPE -o value "$device" || true)"
+      if [ -z "$fs_type" ]; then
+        signatures="$(wipefs --no-act --noheadings --output TYPE "$device")"
+        test -z "$signatures" || { echo 'Disco con firmas desconocidas; no se formatea' >&2; exit 1; }
+        mkfs.ext4 -L dasradio-data "$device"
+      elif [ "$fs_type" != ext4 ]; then
+        echo 'El disco existente no es ext4; no se modifica' >&2
+        exit 1
+      fi
+      install -d -m 0755 /srv/dasradio/data
+      uuid="$(blkid -s UUID -o value "$device")"
+      if ! findmnt --fstab --target /srv/dasradio/data >/dev/null; then
+        printf 'UUID=%s /srv/dasradio/data ext4 defaults,nofail 0 2\n' "$uuid" >> /etc/fstab
+      fi
+      if ! mountpoint -q /srv/dasradio/data; then mount /srv/dasradio/data; fi
+      test "$(findmnt -n -o UUID --target /srv/dasradio/data)" = "$uuid"
+      install -d -m 0700 /srv/dasradio/data/postgres
+  - path: /etc/systemd/system/dasradio-data.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Montar el disco persistente de CC-DASRadio
+      After=systemd-udev-settle.service
+      Before=docker.service
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=/usr/local/sbin/dasradio-prepare-data
+      TimeoutStartSec=300
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/systemd/system/docker.service.d/dasradio-data.conf
+    permissions: '0644'
+    content: |
+      [Unit]
+      Requires=dasradio-data.service
+      After=dasradio-data.service
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, dasradio-data.service]
+  - [systemctl, enable, --now, docker.service]

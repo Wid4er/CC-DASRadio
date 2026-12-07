@@ -1,0 +1,5 @@
+subscription_id      = "00000000-0000-0000-0000-000000000000"
+location             = "spaincentral"
+admin_cidr           = "203.0.113.10/32"
+ssh_public_key       = "ssh-ed25519 REEMPLAZAR_POR_CLAVE_PUBLICA"
+ubuntu_image_version = "REEMPLAZAR_POR_VERSION_NUMERICA"

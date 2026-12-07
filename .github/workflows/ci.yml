@@ -15,6 +15,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  terraform:
+    name: Validate Terraform without Azure credentials
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform validate
+      - run: terraform test
+      - run: terraform -chdir=bootstrap init -backend=false -input=false -lockfile=readonly
+      - run: terraform -chdir=bootstrap validate
+
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -56,7 +76,7 @@ jobs:
 
   publish:
     name: Publish ${{ matrix.service }}
-    needs: validate
+    needs: [validate, terraform]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20

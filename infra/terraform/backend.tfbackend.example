@@ -1,0 +1,4 @@
+resource_group_name  = "dasradio-h3-state-rg"
+storage_account_name = "REEMPLAZAR_POR_NOMBRE_UNICO"
+container_name       = "tfstate"
+key                  = "hito3.tfstate"

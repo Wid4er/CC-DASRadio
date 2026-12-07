@@ -165,7 +165,7 @@ La construcción del cliente ejecuta Biome, comprobación de tipos y 23 pruebas 
 
 La construcción de web-service ejecuta Biome y las pruebas del proxy de sesiones y del servidor HTTP. Las pruebas del reloj compartido se ejecutan en radio-service. La [guía web](evaluacion-web.md) explica la integración con PostgreSQL real y la prueba de varios oyentes.
 
-El workflow ci.yml ejecuta estas validaciones y Hadolint en pushes y PR configuradas, sin un token de Discord. El job publish publica las tres imágenes únicamente después de validate y ante un push a main; usa GITHUB_TOKEN con packages: write. Las PR no publican. Véase la [guía GHCR](ghcr.md).
+El workflow ci.yml ejecuta estas validaciones y Hadolint en pushes y PR configuradas, sin un token de Discord. El Hito 3 añade el job terraform con validación y planes simulados sin credenciales de Azure. El job publish publica las tres imágenes únicamente después de validate y terraform y ante un push a main; usa GITHUB_TOKEN con packages: write. Las PR no publican. Véase la [guía GHCR](ghcr.md).
 
 ## Imágenes y dependencias
 

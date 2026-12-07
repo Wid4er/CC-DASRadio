@@ -5,6 +5,18 @@
 *.pem
 *.key
 
+# Terraform: configuracion real, estados y planes pueden contener datos privados.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfbackend
+*.tfplan
+crash.log
+crash.*.log
+infra/terraform/bootstrap/backend.tf
+
 # Catalogo personal y archivos de audio importados; los tonos se generan al arrancar.
 docs/catalogo-local.json
 *.mp3

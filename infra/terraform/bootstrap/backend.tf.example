@@ -1,0 +1,6 @@
+# Copiar a backend.tf despues de crear el almacenamiento, antes de migrar el estado.
+terraform {
+  backend "azurerm" {
+    use_azuread_auth = true
+  }
+}
