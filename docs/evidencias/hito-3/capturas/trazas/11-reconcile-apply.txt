@@ -1,0 +1,13 @@
+module.compute.azurerm_linux_virtual_machine.radio: Modifying... [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/virtualMachines/dasradio-h3-vm]
+module.compute.azurerm_linux_virtual_machine.radio: Still modifying... [id=/subscriptions/<UUID>/virtualMachines/dasradio-h3-vm, 00m10s elapsed]
+module.compute.azurerm_linux_virtual_machine.radio: Modifications complete after 11s [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-rg/providers/Microsoft.Compute/virtualMachines/dasradio-h3-vm]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+public_ip = "<IP_VM>"
+resource_group_name = "dasradio-h3-rg"
+ssh_command = "ssh dasradio@<IP_VM>"
+vm_name = "dasradio-h3-vm"
+web_tunnel_command = "ssh -N -L 8080:127.0.0.1:8080 dasradio@<IP_VM>"

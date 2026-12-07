@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "source": "manual-user-azure-portal",
+  "processing_authorized_by_user": true,
+  "processing_tool": "ImageMagick",
+  "original_sha256": {
+    "01-vm-creada.png": "8fc7617010973a150cf567b3ce0f70823b952f43447969e30271881cf2eb9596",
+    "02-cambio-manual.png": "8dd1cc3df7d22bdae94272815eabf2e4a9dd28fb1e563479dfbc713ad0dbd9eb",
+    "03-etiqueta-restaurada.png": "c89a427d8d0043f0e85fae66d7cbea51921b314823455dfe303500a4e5a3a136",
+    "04-recursos-eliminados.png": "4abd69d7eda5af123d365f1eb2f87cb9615422914a12bf0d547fc6381ac41b77"
+  },
+  "sha256": {
+    "01-vm-creada.png": "01a39ad9f3dcf93b47958d011a4032a728afd4997dceb8e67e86707209e14372",
+    "02-cambio-manual.png": "8dd1cc3df7d22bdae94272815eabf2e4a9dd28fb1e563479dfbc713ad0dbd9eb",
+    "03-etiqueta-restaurada.png": "c89a427d8d0043f0e85fae66d7cbea51921b314823455dfe303500a4e5a3a136",
+    "04-recursos-eliminados.png": "67d90b844d374f70da8f14ddb6664e2fe254acd9310a4410d304ded6a3ad3ae4"
+  },
+  "transformations": {
+    "01-vm-creada.png": {
+      "geometry": "1650x600+0+0",
+      "crop_box_ltrb": [
+        0,
+        0,
+        1650,
+        600
+      ],
+      "reason": "Excluir identificador de suscripcion e IP publica; conservar nombre, estado, region y tipo de suscripcion.",
+      "pixel_comparison": "exact-match-with-original-crop",
+      "method": "rectangular-crop",
+      "original_preserved": true
+    },
+    "04-recursos-eliminados.png": {
+      "geometry": "2879x1406+0+145",
+      "crop_box_ltrb": [
+        0,
+        145,
+        2879,
+        1551
+      ],
+      "reason": "Excluir cabecera con nombre de directorio; conservar menu, filtros, suscripcion y lista vacia.",
+      "pixel_comparison": "exact-match-with-original-crop",
+      "method": "rectangular-crop",
+      "original_preserved": true
+    }
+  },
+  "unchanged_files": [
+    "02-cambio-manual.png",
+    "03-etiqueta-restaurada.png"
+  ]
+}

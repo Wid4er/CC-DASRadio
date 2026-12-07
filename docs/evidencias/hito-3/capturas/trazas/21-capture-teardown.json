@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "source": "user-azure-portal",
+  "file": "04-recursos-eliminados.png",
+  "sha256": "4abd69d7eda5af123d365f1eb2f87cb9615422914a12bf0d547fc6381ac41b77",
+  "subscription_visible": "Azure for Students",
+  "name_filter": "dasradio-h3",
+  "location_filter": "all",
+  "visible_result": "No resource groups match your filters",
+  "image_modified": false,
+  "hash_applies_to": "private-original-capture",
+  "published_sha256": "67d90b844d374f70da8f14ddb6664e2fe254acd9310a4410d304ded6a3ad3ae4",
+  "publication_crop": [
+    0,
+    145,
+    2879,
+    1551
+  ],
+  "original_preserved": true
+}

@@ -1,0 +1,7 @@
+{
+  "workload_state_resource_count": 0,
+  "bootstrap_state_resource_count": 0,
+  "workload_group_exists": false,
+  "backend_group_exists": false,
+  "remaining_lab_resources": []
+}

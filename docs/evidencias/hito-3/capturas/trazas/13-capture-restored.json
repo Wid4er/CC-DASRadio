@@ -1,0 +1,7 @@
+{
+  "source": "user-azure-portal",
+  "file": "03-etiqueta-restaurada.png",
+  "sha256": "c89a427d8d0043f0e85fae66d7cbea51921b314823455dfe303500a4e5a3a136",
+  "tag_observed": "desired",
+  "azure_query_confirmed": true
+}

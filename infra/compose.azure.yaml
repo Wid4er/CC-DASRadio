@@ -1,0 +1,16 @@
+# Combinar con compose.yaml y ejecutar up --no-build. IMAGE_REVISION es el
+# SHA completo publicado en GHCR; las credenciales se entregan en ejecucion.
+services:
+  postgres:
+    volumes:
+      - type: bind
+        source: /srv/dasradio/data/postgres
+        target: /var/lib/postgresql
+        bind:
+          create_host_path: false
+  radio-service:
+    image: ghcr.io/wid4er/cc-dasradio/radio-service:sha-${IMAGE_REVISION:?Configura IMAGE_REVISION}
+  web-service:
+    image: ghcr.io/wid4er/cc-dasradio/web-service:sha-${IMAGE_REVISION:?Configura IMAGE_REVISION}
+  discord-service:
+    image: ghcr.io/wid4er/cc-dasradio/discord-service:sha-${IMAGE_REVISION:?Configura IMAGE_REVISION}

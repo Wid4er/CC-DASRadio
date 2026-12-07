@@ -1,0 +1,10 @@
+{
+  "previous_command_exit_code": 143,
+  "previous_log_was_empty": true,
+  "workload_group_exists_before_resumption": false,
+  "workload_state_before_resumption": [
+    "azurerm_resource_group.workload",
+    "module.network.azurerm_virtual_network.radio"
+  ],
+  "note": "La primera ejecucion se interrumpio tras eliminar recursos; se reanuda terraform destroy para actualizar el estado y completar la limpieza."
+}

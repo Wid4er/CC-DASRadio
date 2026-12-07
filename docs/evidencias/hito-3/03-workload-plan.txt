@@ -1,0 +1,405 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # azurerm_resource_group.workload will be created
+  + resource "azurerm_resource_group" "workload" {
+      + id       = (known after apply)
+      + location = "spaincentral"
+      + name     = "dasradio-h3-rg"
+      + tags     = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+    }
+
+  # module.compute.azurerm_linux_virtual_machine.radio will be created
+  + resource "azurerm_linux_virtual_machine" "radio" {
+      + admin_username                                         = "dasradio"
+      + allow_extension_operations                             = (known after apply)
+      + bypass_platform_safety_checks_on_user_schedule_enabled = false
+      + computer_name                                          = "dasradio"
+      + custom_data                                            = (sensitive value)
+      + disable_password_authentication                        = true
+      + disk_controller_type                                   = (known after apply)
+      + extensions_time_budget                                 = "PT1H30M"
+      + id                                                     = (known after apply)
+      + location                                               = "spaincentral"
+      + max_bid_price                                          = -1
+      + name                                                   = "dasradio-h3-vm"
+      + network_interface_ids                                  = (known after apply)
+      + os_managed_disk_id                                     = (known after apply)
+      + patch_assessment_mode                                  = (known after apply)
+      + patch_mode                                             = (known after apply)
+      + platform_fault_domain                                  = -1
+      + priority                                               = "Regular"
+      + private_ip_address                                     = (known after apply)
+      + private_ip_addresses                                   = (known after apply)
+      + provision_vm_agent                                     = (known after apply)
+      + public_ip_address                                      = (known after apply)
+      + public_ip_addresses                                    = (known after apply)
+      + resource_group_name                                    = "dasradio-h3-rg"
+      + size                                                   = "Standard_B2als_v2"
+      + tags                                                   = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+      + virtual_machine_id                                     = (known after apply)
+      + vm_agent_platform_updates_enabled                      = (known after apply)
+
+      + admin_ssh_key {
+          + public_key = "<CLAVE_PUBLICA_SSH>"
+          + username   = "dasradio"
+        }
+
+      + boot_diagnostics {}
+
+      + os_disk {
+          + caching                   = "ReadWrite"
+          + disk_size_gb              = 32
+          + id                        = (known after apply)
+          + name                      = "dasradio-h3-os"
+          + storage_account_type      = "Standard_LRS"
+          + write_accelerator_enabled = false
+        }
+
+      + source_image_reference {
+          + offer     = "ubuntu-24_04-lts"
+          + publisher = "Canonical"
+          + sku       = "server"
+          + version   = "24.04.202612030"
+        }
+
+      + termination_notification (known after apply)
+    }
+
+  # module.compute.azurerm_network_interface.radio will be created
+  + resource "azurerm_network_interface" "radio" {
+      + accelerated_networking_enabled = false
+      + applied_dns_servers            = (known after apply)
+      + id                             = (known after apply)
+      + internal_domain_name_suffix    = (known after apply)
+      + ip_forwarding_enabled          = false
+      + location                       = "spaincentral"
+      + mac_address                    = (known after apply)
+      + name                           = "dasradio-h3-nic"
+      + private_ip_address             = (known after apply)
+      + private_ip_addresses           = (known after apply)
+      + resource_group_name            = "dasradio-h3-rg"
+      + tags                           = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+      + virtual_machine_id             = (known after apply)
+
+      + ip_configuration {
+          + gateway_load_balancer_frontend_ip_configuration_id = (known after apply)
+          + name                                               = "application"
+          + primary                                            = (known after apply)
+          + private_ip_address                                 = (known after apply)
+          + private_ip_address_allocation                      = "Dynamic"
+          + private_ip_address_version                         = "IPv4"
+          + public_ip_address_id                               = (known after apply)
+          + subnet_id                                          = (known after apply)
+        }
+    }
+
+  # module.compute.azurerm_public_ip.radio will be created
+  + resource "azurerm_public_ip" "radio" {
+      + allocation_method       = "Static"
+      + ddos_protection_mode    = "VirtualNetworkInherited"
+      + fqdn                    = (known after apply)
+      + id                      = (known after apply)
+      + idle_timeout_in_minutes = 4
+      + ip_address              = (known after apply)
+      + ip_version              = "IPv4"
+      + location                = "spaincentral"
+      + name                    = "dasradio-h3-ip"
+      + resource_group_name     = "dasradio-h3-rg"
+      + sku                     = "Standard"
+      + sku_tier                = "Regional"
+      + tags                    = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+    }
+
+  # module.network.azurerm_network_security_group.application will be created
+  + resource "azurerm_network_security_group" "application" {
+      + id                  = (known after apply)
+      + location            = "spaincentral"
+      + name                = "dasradio-h3-application-nsg"
+      + resource_group_name = "dasradio-h3-rg"
+      + security_rule       = [
+          + {
+              + access                                     = "Allow"
+              + destination_address_prefix                 = "*"
+              + destination_address_prefixes               = []
+              + destination_application_security_group_ids = []
+              + destination_port_range                     = "22"
+              + destination_port_ranges                    = []
+              + direction                                  = "Inbound"
+              + name                                       = "SSHFromAdministrator"
+              + priority                                   = 100
+              + protocol                                   = "Tcp"
+              + source_address_prefix                      = "<IP_ADMIN>/32"
+              + source_address_prefixes                    = []
+              + source_application_security_group_ids      = []
+              + source_port_range                          = "*"
+              + source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + access                                     = "Deny"
+              + destination_address_prefix                 = "*"
+              + destination_address_prefixes               = []
+              + destination_application_security_group_ids = []
+              + destination_port_range                     = "*"
+              + destination_port_ranges                    = []
+              + direction                                  = "Inbound"
+              + name                                       = "DenyOtherInbound"
+              + priority                                   = 4000
+              + protocol                                   = "*"
+              + source_address_prefix                      = "*"
+              + source_address_prefixes                    = []
+              + source_application_security_group_ids      = []
+              + source_port_range                          = "*"
+              + source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + tags                = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+    }
+
+  # module.network.azurerm_network_security_group.private will be created
+  + resource "azurerm_network_security_group" "private" {
+      + id                  = (known after apply)
+      + location            = "spaincentral"
+      + name                = "dasradio-h3-private-nsg"
+      + resource_group_name = "dasradio-h3-rg"
+      + security_rule       = [
+          + {
+              + access                                     = "Deny"
+              + destination_address_prefix                 = "*"
+              + destination_address_prefixes               = []
+              + destination_application_security_group_ids = []
+              + destination_port_range                     = "*"
+              + destination_port_ranges                    = []
+              + direction                                  = "Inbound"
+              + name                                       = "DenyInbound"
+              + priority                                   = 4000
+              + protocol                                   = "*"
+              + source_address_prefix                      = "*"
+              + source_address_prefixes                    = []
+              + source_application_security_group_ids      = []
+              + source_port_range                          = "*"
+              + source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + tags                = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+    }
+
+  # module.network.azurerm_route_table.application will be created
+  + resource "azurerm_route_table" "application" {
+      + bgp_route_propagation_enabled = true
+      + id                            = (known after apply)
+      + location                      = "spaincentral"
+      + name                          = "dasradio-h3-application-routes"
+      + resource_group_name           = "dasradio-h3-rg"
+      + route                         = (known after apply)
+      + subnets                       = (known after apply)
+      + tags                          = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+    }
+
+  # module.network.azurerm_route_table.private will be created
+  + resource "azurerm_route_table" "private" {
+      + bgp_route_propagation_enabled = true
+      + id                            = (known after apply)
+      + location                      = "spaincentral"
+      + name                          = "dasradio-h3-private-routes"
+      + resource_group_name           = "dasradio-h3-rg"
+      + route                         = [
+          + {
+              + address_prefix         = "0.0.0.0/0"
+              + name                   = "NoInternet"
+              + next_hop_type          = "None"
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + subnets                       = (known after apply)
+      + tags                          = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+    }
+
+  # module.network.azurerm_subnet.application will be created
+  + resource "azurerm_subnet" "application" {
+      + address_prefixes                              = [
+          + "10.42.1.0/24",
+        ]
+      + default_outbound_access_enabled               = false
+      + id                                            = (known after apply)
+      + name                                          = "application"
+      + network_security_group_id                     = (known after apply)
+      + network_security_group_id_wo                  = (write-only attribute)
+      + private_endpoint_network_policies             = "Disabled"
+      + private_link_service_network_policies_enabled = true
+      + resource_group_name                           = "dasradio-h3-rg"
+      + route_table_id                                = (known after apply)
+      + route_table_id_wo                             = (write-only attribute)
+      + virtual_network_name                          = "dasradio-h3-vnet"
+    }
+
+  # module.network.azurerm_subnet.private will be created
+  + resource "azurerm_subnet" "private" {
+      + address_prefixes                              = [
+          + "10.42.2.0/24",
+        ]
+      + default_outbound_access_enabled               = false
+      + id                                            = (known after apply)
+      + name                                          = "private"
+      + network_security_group_id                     = (known after apply)
+      + network_security_group_id_wo                  = (write-only attribute)
+      + private_endpoint_network_policies             = "Disabled"
+      + private_link_service_network_policies_enabled = true
+      + resource_group_name                           = "dasradio-h3-rg"
+      + route_table_id                                = (known after apply)
+      + route_table_id_wo                             = (write-only attribute)
+      + virtual_network_name                          = "dasradio-h3-vnet"
+    }
+
+  # module.network.azurerm_subnet_network_security_group_association.application will be created
+  + resource "azurerm_subnet_network_security_group_association" "application" {
+      + id                        = (known after apply)
+      + network_security_group_id = (known after apply)
+      + subnet_id                 = (known after apply)
+    }
+
+  # module.network.azurerm_subnet_network_security_group_association.private will be created
+  + resource "azurerm_subnet_network_security_group_association" "private" {
+      + id                        = (known after apply)
+      + network_security_group_id = (known after apply)
+      + subnet_id                 = (known after apply)
+    }
+
+  # module.network.azurerm_subnet_route_table_association.application will be created
+  + resource "azurerm_subnet_route_table_association" "application" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.azurerm_subnet_route_table_association.private will be created
+  + resource "azurerm_subnet_route_table_association" "private" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.azurerm_virtual_network.radio will be created
+  + resource "azurerm_virtual_network" "radio" {
+      + address_space                  = [
+          + "10.42.0.0/16",
+        ]
+      + dns_servers                    = (known after apply)
+      + guid                           = (known after apply)
+      + id                             = (known after apply)
+      + location                       = "spaincentral"
+      + name                           = "dasradio-h3-vnet"
+      + private_endpoint_vnet_policies = "Disabled"
+      + resource_group_name            = "dasradio-h3-rg"
+      + subnet                         = (known after apply)
+      + tags                           = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+    }
+
+  # module.persistence.azurerm_managed_disk.postgres will be created
+  + resource "azurerm_managed_disk" "postgres" {
+      + create_option                     = "Empty"
+      + disk_iops_read_only               = (known after apply)
+      + disk_iops_read_write              = (known after apply)
+      + disk_mbps_read_only               = (known after apply)
+      + disk_mbps_read_write              = (known after apply)
+      + disk_size_gb                      = 32
+      + id                                = (known after apply)
+      + location                          = "spaincentral"
+      + logical_sector_size               = (known after apply)
+      + max_shares                        = (known after apply)
+      + name                              = "dasradio-h3-postgres"
+      + network_access_policy             = "AllowAll"
+      + optimized_frequent_attach_enabled = false
+      + performance_plus_enabled          = false
+      + public_network_access_enabled     = true
+      + resource_group_name               = "dasradio-h3-rg"
+      + source_uri                        = (known after apply)
+      + storage_account_type              = "Standard_LRS"
+      + tags                              = {
+          + "managed_by" = "terraform"
+          + "milestone"  = "hito-3"
+          + "project"    = "cc-dasradio"
+          + "reconciler" = "desired"
+        }
+      + tier                              = (known after apply)
+    }
+
+  # module.persistence.azurerm_virtual_machine_data_disk_attachment.postgres will be created
+  + resource "azurerm_virtual_machine_data_disk_attachment" "postgres" {
+      + caching                   = "ReadWrite"
+      + create_option             = "Attach"
+      + id                        = (known after apply)
+      + lun                       = 0
+      + managed_disk_id           = (known after apply)
+      + virtual_machine_id        = (known after apply)
+      + write_accelerator_enabled = false
+    }
+
+Plan: 17 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + public_ip           = (known after apply)
+  + resource_group_name = "dasradio-h3-rg"
+  + ssh_command         = (known after apply)
+  + vm_name             = "dasradio-h3-vm"
+  + web_tunnel_command  = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to:
+<CARPETA_LOCAL>/.hito3-setup/evidence/workload.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "<CARPETA_LOCAL>/.hito3-setup/evidence/workload.tfplan"

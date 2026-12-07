@@ -1,6 +1,8 @@
 # API REST — Contrato del Hito 1
 
-Interfaz interna de radio-service consumida por discord-service. El contrato se definió en el Hito 1 y sus seis rutas están implementadas en el primer incremento del Hito 2; véase la [guía local](desarrollo-local.md). No hay un despliegue público ni reproducción de voz validada. Control y metadatos usan JSON; el audio se devuelve como bytes. Identificadores de ejemplo y canciones son ficticios.
+Interfaz interna de radio-service consumida por discord-service. El contrato se definió en el Hito 1 y sus seis rutas están implementadas en el primer incremento del Hito 2; véase la [guía local](desarrollo-local.md). No hay un despliegue público. Control y metadatos usan JSON; el audio se devuelve como bytes. Identificadores de ejemplo y canciones son ficticios.
+
+Actualización del Hito 2, 6 de diciembre de 2026: el autor confirma realizadas las pruebas audibles manuales en Discord. La [guía de reproducción](reproduccion-compartida.md) distingue esa confirmación de las pruebas automatizadas. El contrato histórico de las seis rutas se conserva a continuación.
 
 El contrato original descrito a continuación es la referencia histórica del Hito 1. En el Hito 2 el controlador de radio-service avanza internamente la emisora; los clientes usan `/live` y las concesiones de escucha. `playing` indica que avanza ese reloj, no una confirmación audible de cada dispositivo. Los detalles actuales, intervalos y transiciones del intermedio están en la [guía de reproducción](reproduccion-compartida.md).
 

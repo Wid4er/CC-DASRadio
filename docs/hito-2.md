@@ -2,9 +2,9 @@
 
 El enunciado «Empaquetado Cloud Native, Entorno Local e Integración Continua (CI)» exige imágenes de producción para los microservicios, un entorno Compose de al menos tres contenedores y CI que valide y publique imágenes en GHCR.
 
-Este documento organiza el trabajo del hito. El Hito 1 está cerrado. El incremento actual implementa la API, PostgreSQL, el cliente web y los comandos de consulta y voz de Discord; el [estado y la ejecución local](desarrollo-local.md) distingue la implementación probada automáticamente de la comprobación audible manual pendiente. La funcionalidad descrita aquí es la adaptación propuesta para disponer de componentes reales que empaquetar; no se atribuye al enunciado una exigencia literal de terminar todas las historias del MVP.
+Este documento organiza el trabajo del hito. El Hito 1 está cerrado. El incremento actual implementa la API, PostgreSQL, el cliente web y los comandos de consulta y voz de Discord; el [estado y la ejecución local](desarrollo-local.md) distingue la implementación probada automáticamente de la comprobación audible manual, realizada según confirmación del autor el 6 de diciembre de 2026. La funcionalidad descrita aquí es la adaptación propuesta para disponer de componentes reales que empaquetar; no se atribuye al enunciado una exigencia literal de terminar todas las historias del MVP.
 
-Ampliación solicitada el 2026-11-04: [cliente web de evaluación](evaluacion-web.md) con escucha compartida entre navegadores. La evaluación predeterminada ya no requiere crear un bot Discord. Se mantienen API y PostgreSQL. La voz está implementada; sigue pendiente acreditar la escucha manual en canales Discord.
+Ampliación solicitada el 2026-11-04: [cliente web de evaluación](evaluacion-web.md) con escucha compartida entre navegadores. La evaluación predeterminada ya no requiere crear un bot Discord. Se mantienen API y PostgreSQL. La voz está implementada; el autor confirmó el 6 de diciembre de 2026 que las pruebas audibles se realizaron.
 
 Seguimiento: [milestone Hito 2](https://github.com/Wid4er/CC-DASRadio/milestone/2), [Project agrupado por Milestone](https://github.com/users/Wid4er/projects/1/views/2) y [backlog](backlog.md).
 
@@ -64,7 +64,7 @@ Las pruebas unitarias ejercitarán la selección, errores y transiciones del con
 - Bot Discord configurado y /radio now probado el 2026-11-04; no se exige al docente gracias al cliente web.
 - Catálogo de distribución: dos tonos WAV de un segundo generados localmente; [importación MP3](cargar-musica.md) sin recodificar y con límite de 32 MiB. El catálogo musical definitivo sigue sin elegir.
 - Stack, migraciones, Opus para voz, puntos de recuperación cada cinco segundos, concesiones de 45 segundos y silencio común de cinco segundos documentados en la [guía de reproducción](reproduccion-compartida.md).
-- Pendientes: comprobación audible manual de Discord y validación de los paquetes publicados por el workflow en [#19](https://github.com/Wid4er/CC-DASRadio/issues/19).
+- Actualización del 6 de diciembre de 2026: el autor confirma realizadas las pruebas audibles. La publicación GHCR integrada y sus comprobaciones se recogen en la [guía GHCR](ghcr.md) y en [#19](https://github.com/Wid4er/CC-DASRadio/issues/19); el seguimiento remoto debe reflejar las evidencias antes del cierre final.
 
 Estas decisiones se resolverán antes de las tareas que dependan de ellas. No se añaden fechas de entrega, proveedores comerciales, varias emisoras ni nuevas funciones fuera del MVP.
 

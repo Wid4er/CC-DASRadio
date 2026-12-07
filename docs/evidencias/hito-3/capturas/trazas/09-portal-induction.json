@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-07",
+  "source": "azure-portal-manual",
+  "confirmed_by_user": true,
+  "tag": "reconciler",
+  "before": "desired",
+  "after": "manual-change",
+  "terraform_configuration_changed": false,
+  "original_capture_sha256": {
+    "01-vm-creada.png": "8fc7617010973a150cf567b3ce0f70823b952f43447969e30271881cf2eb9596",
+    "02-cambio-manual.png": "8dd1cc3df7d22bdae94272815eabf2e4a9dd28fb1e563479dfbc713ad0dbd9eb"
+  }
+}

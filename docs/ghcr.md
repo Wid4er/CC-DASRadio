@@ -2,7 +2,7 @@
 
 El workflow [CI](../.github/workflows/ci.yml) ejecuta linters, pruebas unitarias y de integración, construcción de imágenes y comprobaciones cliente-API. Una PR dirigida a main —o a la rama de planificación— valida sin publicar paquetes ni utilizar credenciales reales de Discord.
 
-Después de un push a `main`, el job `publish` depende de `validate` y publica las tres imágenes de aplicación con la etiqueta `sha-<hash completo del commit>`:
+Después de un push a `main`, el job `publish` depende de `validate` y de `terraform` y publica las tres imágenes de aplicación con la etiqueta `sha-<hash completo del commit>`. El segundo control se añade en el Hito 3: valida la infraestructura y ejecuta planes simulados sin credenciales de Azure. El job `validate` conserva las pruebas de la aplicación del Hito 2.
 
 | Servicio | Imagen |
 |---|---|

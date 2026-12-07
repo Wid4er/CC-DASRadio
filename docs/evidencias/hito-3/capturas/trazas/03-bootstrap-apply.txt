@@ -1,0 +1,27 @@
+azurerm_resource_group.state: Creating...
+azurerm_resource_group.state: Still creating... [00m10s elapsed]
+azurerm_resource_group.state: Still creating... [00m20s elapsed]
+azurerm_resource_group.state: Creation complete after 28s [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg]
+azurerm_storage_account.state: Creating...
+azurerm_storage_account.state: Still creating... [00m10s elapsed]
+azurerm_storage_account.state: Still creating... [00m20s elapsed]
+azurerm_storage_account.state: Creation complete after 25s [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg/providers/Microsoft.Storage/storageAccounts/<CUENTA_ESTADO>]
+azurerm_role_assignment.state_operator: Creating...
+azurerm_role_assignment.state_operator: Still creating... [00m10s elapsed]
+azurerm_role_assignment.state_operator: Still creating... [00m20s elapsed]
+azurerm_role_assignment.state_operator: Still creating... [00m30s elapsed]
+azurerm_role_assignment.state_operator: Creation complete after 31s [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg/providers/Microsoft.Storage/storageAccounts/<CUENTA_ESTADO>/providers/Microsoft.Authorization/roleAssignments/<UUID>]
+azurerm_storage_container.state: Creating...
+azurerm_storage_container.state: Still creating... [00m10s elapsed]
+azurerm_storage_container.state: Creation complete after 11s [id=/subscriptions/<UUID>/resourceGroups/dasradio-h3-state-rg/providers/Microsoft.Storage/storageAccounts/<CUENTA_ESTADO>/blobServices/default/containers/tfstate]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+backend = {
+  "container_name" = "tfstate"
+  "key" = "hito3.tfstate"
+  "resource_group_name" = "dasradio-h3-state-rg"
+  "storage_account_name" = "<CUENTA_ESTADO>"
+}

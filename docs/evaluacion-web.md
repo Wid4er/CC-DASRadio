@@ -78,7 +78,7 @@ Hay cuatro componentes posibles: PostgreSQL, API, web y Discord. Sin credenciale
 
 El reloj compartido y las concesiones residen en un único proceso de radio-service. No deben lanzarse varios workers o réplicas independientes sin coordinarlo. La web conserva un registro de sus sesiones para controlar el proxy; varias réplicas requieren afinidad o compartir ese registro.
 
-El bot incorpora /radio start, /radio stop y /radio now. Obtiene de la misma API canción, posición y audio. La última conexión, sea web o Discord, pausa la emisión. La [guía de reproducción compartida](reproduccion-compartida.md) describe el protocolo, las pruebas automatizadas y la comprobación audible pendiente en canales reales.
+El bot incorpora /radio start, /radio stop y /radio now. Obtiene de la misma API canción, posición y audio. La última conexión, sea web o Discord, pausa la emisión. La [guía de reproducción compartida](reproduccion-compartida.md) describe el protocolo, las pruebas automatizadas y la comprobación audible en canales reales, realizada según confirmación del autor el 6 de diciembre de 2026.
 
 ## Verificación
 

@@ -1,0 +1,7 @@
+{
+  "source": "azure-cli",
+  "tag": "reconciler",
+  "before": "desired",
+  "after": "manual-change",
+  "terraform_configuration_changed": false
+}
