@@ -52,12 +52,6 @@ La captura muestra **Resource groups**, suscripción **Azure for Students**, fil
 5. Esperar a que Terraform aplique la corrección. Actualizar **Etiquetas** y tomar la captura 03. Confirmar que está guardada antes de destruir la infraestructura.
 6. Después de la destrucción, buscar el servicio **Grupos de recursos** en la barra superior del portal. Dentro de la lista, filtrar por nombre `dasradio-h3`; actualizar y tomar la captura 04.
 
-Guardar como PNG en este directorio. Recortar el área relevante sin modificar los valores mostrados; no es necesario incluir el correo, el perfil o datos de facturación. No eliminar recursos manualmente desde el portal durante esta secuencia: la destrucción debe quedar registrada por Terraform.
-
-La captura de una etiqueta restaurada solo se toma después del `apply` corrector y no antes del cambio manual. Las cuatro imágenes están vinculadas a las trazas de la misma sesión, identificando su fecha y su autoría manual.
-
-Referencia de interfaz: [editar etiquetas en Azure Portal](https://learn.microsoft.com/azure/azure-resource-manager/management/tag-resources-portal).
-
 ## Evidencias recibidas de esta sesión
 
 - [VM creada: captura 01](01-vm-creada.png), aportada manualmente por el autor; el recorte público muestra nombre, ejecución en Spain Central y tipo de suscripción.
@@ -73,9 +67,3 @@ Referencia de interfaz: [editar etiquetas en Azure Portal](https://learn.microso
 - [Plan de destrucción de la carga](trazas/14-workload-destroy-plan.txt): 17 eliminaciones previstas. La primera ejecución se interrumpió después de retirar los recursos de Azure y su salida completa no quedó guardada. El [registro de reanudación](trazas/15-interruption-and-resumption.json) conserva el grupo ya ausente y las dos entradas de estado pendientes de refrescar. Tras comprobar que no quedaba ningún proceso Terraform activo, se [liberó el bloqueo huérfano](trazas/15-orphan-lock-recovery.json) y se [repitió `destroy`](trazas/15-workload-destroy-resumed.txt); esta repetición devuelve cero recursos destruidos porque Azure ya los había eliminado. No se presenta ese cero como el total de la sesión.
 - [Migración del backend a local](trazas/17-bootstrap-migrate-local.txt) y [destrucción del backend](trazas/19-bootstrap-destroy.txt): cuatro recursos destruidos.
 - [Verificación final de esta sesión](trazas/20-final-verification.json): ambos estados con cero recursos, ambos grupos ausentes y ningún recurso del laboratorio restante.
-
-Las trazas publicables sustituyen identificadores, direcciones y clave pública por marcadores. Las trazas de los planes de destrucción comienzan en su resumen y omiten el listado previo de atributos; los originales y planes binarios permanecen fuera de Git.
-
-Las cuatro capturas originales permanecen intactas fuera de Git. Con autorización expresa del autor, se han preparado dos recortes rectangulares con ImageMagick para publicación: la 01 conserva la región `(0, 0, 1650, 600)` y excluye el identificador de suscripción y la IP; la 04 conserva `(0, 145, 2879, 1551)` y excluye la cabecera con el directorio. Las coordenadas indican izquierda, arriba, derecha y abajo sobre el original.
-
-Los píxeles conservados coinciden exactamente con esas regiones de los originales. Las capturas 02 y 03 conservan todos sus bytes. El [manifiesto](trazas/22-capture-manifest.json) registra los hashes originales y públicos y los recortes; los registros de procedencia siguen identificando los originales privados. La [tarea #23](https://github.com/Wid4er/CC-DASRadio/issues/23) enlaza la publicación de esta evidencia.
