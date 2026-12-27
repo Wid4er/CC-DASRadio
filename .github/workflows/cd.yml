@@ -1,0 +1,121 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: hito-4-azure
+  queue: max
+
+env:
+  RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+  AZURE_LOCATION: spaincentral
+  H4_NAME_PREFIX: dasradio-h4
+
+jobs:
+  audit:
+    name: Audit live infrastructure
+    if: >-
+      vars.H4_CD_ENABLED == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: hito4-audit
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Confirm that the validated commit is current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$RELEASE_SHA"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Gate deployment on Terraform plan
+        working-directory: infra/terraform
+        env:
+          ARM_USE_OIDC: 'true'
+          ARM_USE_CLI: 'false'
+          ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          TF_VAR_location: ${{ env.AZURE_LOCATION }}
+          TF_VAR_name_prefix: ${{ env.H4_NAME_PREFIX }}
+          TF_VAR_admin_cidr: ${{ secrets.H4_ADMIN_CIDR }}
+          TF_VAR_ssh_public_key: ${{ secrets.H4_SSH_PUBLIC_KEY }}
+          TF_VAR_vm_size: ${{ vars.H4_VM_SIZE }}
+          TF_VAR_ubuntu_image_version: ${{ vars.H4_UBUNTU_IMAGE_VERSION }}
+          TF_STATE_ACCOUNT: ${{ vars.H4_TF_STATE_ACCOUNT }}
+          TF_IN_AUTOMATION: 'true'
+        shell: bash
+        run: |
+          : "${TF_STATE_ACCOUNT:?Configure H4_TF_STATE_ACCOUNT}"
+          terraform init -input=false -lockfile=readonly \
+            -backend-config="storage_account_name=$TF_STATE_ACCOUNT" \
+            -backend-config=container_name=tfstate -backend-config=key=hito4.tfstate
+          output=$(mktemp)
+          trap 'rm -f -- "$output"' EXIT
+          status=0
+          terraform plan -input=false -no-color -lock-timeout=90s -detailed-exitcode >"$output" 2>&1 || status=$?
+          printf 'Terraform plan exit code: **%s**\n' "$status" | tee -a "$GITHUB_STEP_SUMMARY"
+          case "$status" in
+            0) echo 'Live infrastructure matches Terraform.' >> "$GITHUB_STEP_SUMMARY" ;;
+            2) echo '::error::Terraform detected changes. Deployment blocked.' ;;
+            *) echo '::error::Terraform audit failed. Deployment blocked.' ;;
+          esac
+          exit "$status"
+
+  deploy:
+    name: Deploy validated GHCR images
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    environment: hito4-deploy
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - name: Fetch image digests from the triggering CI run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: image-digest-*
+          path: ${{ runner.temp }}/ci-digests
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Update the Azure VM and verify the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          POSTGRES_PASSWORD: ${{ secrets.H4_POSTGRES_PASSWORD }}
+          SERVICE_TOKEN: ${{ secrets.H4_SERVICE_TOKEN }}
+          DISCORD_ENABLED: ${{ vars.H4_DISCORD_ENABLED }}
+          DISCORD_TOKEN: ${{ vars.H4_DISCORD_ENABLED == 'true' && secrets.DISCORD_TOKEN || '' }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$RELEASE_SHA"
+          python3 infra/cd/deploy.py "$RUNNER_TEMP/ci-digests"
