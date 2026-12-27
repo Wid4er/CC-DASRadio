@@ -57,6 +57,17 @@ for image in "${image_refs[@]}"; do
   fi
 done
 
+# Cloud-init creates this mount directory as root:root with mode 0700.
+# PostgreSQL 18 needs to traverse the parent of its versioned PGDATA.
+if [[ $(stat -c '%u' /srv/dasradio/data/postgres) == 0 ]]; then
+  echo 'H4_STAGE database-directory'
+  if ! compose_release "$release" run -T --rm --no-deps --pull never --user 0:0 \
+      --entrypoint chown postgres postgres:postgres /var/lib/postgresql >/dev/null 2>&1; then
+    echo 'H4_ERROR database-directory'
+    exit 1
+  fi
+fi
+
 start_release() {
   compose_release "$1" up -d --wait --wait-timeout 90 --pull never --no-build >/dev/null 2>&1 &&
     curl --fail --silent --max-time 5 http://127.0.0.1:8000/health >/dev/null &&
