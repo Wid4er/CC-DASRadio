@@ -34,3 +34,21 @@ done
 Las fases usan, respectivamente, 5, 40, 220 y 5 usuarios virtuales. Cada ejecución genera un JSON con peticiones por segundo, percentiles p95 y p99, tasa HTTP 5xx, errores de red y comprobaciones funcionales. Los criterios de la práctica usan la evidencia observada. El guion compara la salud de las fases ordinarias y registra la sobrecarga aunque haya respuestas 5xx en estrés. Durante cada fase, [collect-resources.sh](../performance/collect-resources.sh) recoge CPU y memoria mediante `docker stats` en la VM. Alinear los muestreos con las horas de inicio y final de cada ejecución.
 
 Para verificar la recuperación ante pérdida de dependencia, detener PostgreSQL en el laboratorio de evaluación, observar `/health` y restaurarlo. Registrar el tiempo hasta recuperar la respuesta HTTP 200 y comprobar una sesión nueva. El reloj de la emisora vive en un único proceso y las sesiones web se conservan en memoria. Las mediciones corresponden a una VM y una emisora y sirven para dimensionar esa configuración. [Diseño de reproducción compartida](reproduccion-compartida.md#límites-actuales)
+
+
+## Resultados del despliegue temporal
+
+Las mediciones se realizaron con k6 2.4.0 contra la URL pública HTTPS de la VM `Standard_B2als_v2` en `spaincentral`. Se comprobó la redirección de HTTP a HTTPS y la respuesta pública de `/health`. El CD desplegó el commit `f1e71fec683f` mediante imágenes fijadas por digest. La VM ejecutó API, web, PostgreSQL, Caddy y el perfil Discord. [CI del despliegue medido](https://github.com/Wid4er/CC-DASRadio/actions/runs/52169153562) · [CD del despliegue medido](https://github.com/Wid4er/CC-DASRadio/actions/runs/52169472046)
+
+| Fase | Usuarios virtuales | RPS | p95 (ms) | p99 (ms) | HTTP 5xx | CPU pico | RAM pico (MiB) | Muestras de recursos |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base | 5 | 12,05 | 31,66 | 44,99 | 0,00 % | 22,79 % | 197,34 | 3 |
+| Carga | 40 | 87,54 | 32,87 | 82,69 | 0,00 % | 35,46 % | 248,12 | 5 |
+| Estrés | 220 | 449,62 | 215,17 | 438,65 | 1,28 % | 187,64 % | 359,41 | 5 |
+| Recuperación | 5 | 12,10 | 30,71 | 38,19 | 0,00 % | 36,55 % | 348,78 | 3 |
+
+El RPS y los percentiles se calculan sobre todas las solicitudes HTTP de cada fase. CPU y RAM son los picos de la suma de los cinco contenedores en las muestras de Docker. En CPU, el 100 % equivale a un núcleo. La fase de estrés alcanzó 449,62 RPS y un p99 de 438,65 ms, frente a 44,99 ms en la fase base. Las 294 respuestas 5xx del estrés (1,28 %) coinciden con los 294 rechazos por el límite de oyentes registrados en la API. El pico de CPU se acercó a los dos núcleos de la VM. La recuperación registró 0,00 % de respuestas 5xx. El [JSON de mediciones](evidencias/hito-5/mediciones.json) conserva las horas UTC, los resultados por fase y los errores de red por separado.
+
+En la prueba de fallo controlado, la web devolvió HTTP 503 al detener PostgreSQL y volvió a HTTP 200 a los 2 s desde la orden de arranque. Después pasó otra sesión automatizada de escucha con audio por rangos. Se comprobó desde Azure que los tres microservicios emitían logs JSON y que la salud interna de Discord confirmaba tanto el Gateway como la API. Las pruebas y las consultas de evidencia se realizaron con asistencia de Codex.
+
+La URL de evaluación es [https://cc-dasradio-wid4er.spaincentral.cloudapp.azure.com](https://cc-dasradio-wid4er.spaincentral.cloudapp.azure.com). Se habilita durante un despliegue temporal. Para una nueva sesión de corrección, reprovisionar con la misma etiqueta y repetir la configuración OIDC. Si caducaron los artefactos, reejecutar la CI del `push` correspondiente al commit entregado para volver a publicar los digests que consume el CD.
