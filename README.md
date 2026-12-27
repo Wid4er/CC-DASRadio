@@ -28,6 +28,8 @@ Para probar la práctica sin crear una cuenta de desarrollador Discord, ejecutar
 
 **Si `DISCORD_TOKEN`, `DISCORD_CLIENT_ID` y `DISCORD_GUILD_ID` están completos, `./scripts/start.sh` incluye automáticamente el bot.** Si faltan o contienen valores de ejemplo, arranca la web sin Discord. `--web-only` omite el bot, `--discord` exige su configuración y `--api-only` inicia solo API y base de datos. En Windows, [scripts/start.ps1](scripts/start.ps1) ofrece la misma detección y los modos `-WebOnly`, `-WithDiscord` y `-ApiOnly`. Al conectarse, el bot comprueba el registro global de `/radio`, disponible para todos los servidores donde se instala; no hay que configurar un ID distinto por servidor. La [guía local](docs/desarrollo-local.md) recoge todos los comandos.
 
+La entrega final documenta el [despliegue público y las pruebas de carga](docs/hito-5.md). La [URL de evaluación](https://cc-dasradio-wid4er.spaincentral.cloudapp.azure.com) está vinculada al laboratorio temporal de Azure. La guía incluye cómo volver a habilitarla durante la corrección. Los [resultados medidos](docs/evidencias/hito-5/mediciones.json) incluyen latencia, errores, CPU y memoria.
+
 ## Problema y usuarios objetivo
 
 Las comunidades de Discord que quieren escuchar música en grupo necesitan una programación continua sin gestionar manualmente una cola de canciones. CC-DASRadio propone una emisora compartida que mantiene su canción y posición entre conexiones.

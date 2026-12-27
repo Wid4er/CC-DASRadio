@@ -1,0 +1,260 @@
+{
+  "url": "https://cc-dasradio-wid4er.spaincentral.cloudapp.azure.com",
+  "phases": {
+    "baseline": {
+      "phase": "baseline",
+      "vus": 5,
+      "duration": "30s",
+      "metrics": {
+        "http_reqs": {
+          "count": 400,
+          "rate": 12.052088305511813
+        },
+        "http_req_duration": {
+          "avg": 19.09175868000001,
+          "med": 17.51842,
+          "p(95)": 31.65617145,
+          "p(99)": 44.991874889999984,
+          "max": 52.124577
+        },
+        "http_req_failed": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 400
+        },
+        "http_5xx": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 400
+        },
+        "network_errors": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 400
+        },
+        "checks": {
+          "rate": 1,
+          "passes": 425,
+          "fails": 0
+        }
+      },
+      "started_utc": "2026-12-27T20:52:32Z",
+      "ended_utc": "2026-12-27T20:53:05Z",
+      "k6_exit": 0,
+      "resource_samples": 3,
+      "max_total_cpu_percent_one_core": 22.79,
+      "max_total_memory_mib": 197.34
+    },
+    "load": {
+      "phase": "load",
+      "vus": 40,
+      "duration": "40s",
+      "metrics": {
+        "http_reqs": {
+          "count": 4080,
+          "rate": 87.54262259196825
+        },
+        "http_req_duration": {
+          "avg": 20.096386794117667,
+          "med": 17.145864,
+          "p(95)": 32.87092734999996,
+          "p(99)": 82.69233330000003,
+          "max": 124.262122
+        },
+        "http_req_failed": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 4080
+        },
+        "http_5xx": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 4080
+        },
+        "network_errors": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 4080
+        },
+        "checks": {
+          "rate": 1,
+          "passes": 4335,
+          "fails": 0
+        }
+      },
+      "started_utc": "2026-12-27T20:53:11Z",
+      "ended_utc": "2026-12-27T20:53:58Z",
+      "k6_exit": 0,
+      "resource_samples": 5,
+      "max_total_cpu_percent_one_core": 35.46,
+      "max_total_memory_mib": 248.12
+    },
+    "stress": {
+      "phase": "stress",
+      "vus": 220,
+      "duration": "45s",
+      "metrics": {
+        "http_reqs": {
+          "count": 22988,
+          "rate": 449.6195959493368
+        },
+        "http_req_duration": {
+          "avg": 52.5903187827999,
+          "med": 20.586407,
+          "p(95)": 215.17230794999983,
+          "p(99)": 438.64843348000016,
+          "max": 728.679787
+        },
+        "http_req_failed": {
+          "rate": 0.012789281364190013,
+          "passes": 294,
+          "fails": 22694
+        },
+        "http_5xx": {
+          "rate": 0.012789281364190013,
+          "passes": 294,
+          "fails": 22694
+        },
+        "network_errors": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 22988
+        },
+        "checks": {
+          "rate": 0.9879448909299655,
+          "passes": 24094,
+          "fails": 294
+        }
+      },
+      "started_utc": "2026-12-27T20:54:04Z",
+      "ended_utc": "2026-12-27T20:54:55Z",
+      "k6_exit": 0,
+      "resource_samples": 5,
+      "max_total_cpu_percent_one_core": 187.64,
+      "max_total_memory_mib": 359.41
+    },
+    "recovery": {
+      "phase": "recovery",
+      "vus": 5,
+      "duration": "30s",
+      "metrics": {
+        "http_reqs": {
+          "count": 400,
+          "rate": 12.103135603695815
+        },
+        "http_req_duration": {
+          "avg": 18.424013195,
+          "med": 16.9105085,
+          "p(95)": 30.708767799999972,
+          "p(99)": 38.192800229999996,
+          "max": 59.020007
+        },
+        "http_req_failed": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 400
+        },
+        "http_5xx": {
+          "passes": 0,
+          "fails": 400,
+          "rate": 0
+        },
+        "network_errors": {
+          "rate": 0,
+          "passes": 0,
+          "fails": 400
+        },
+        "checks": {
+          "rate": 1,
+          "passes": 425,
+          "fails": 0
+        }
+      },
+      "started_utc": "2026-12-27T20:55:07Z",
+      "ended_utc": "2026-12-27T20:55:41Z",
+      "k6_exit": 0,
+      "resource_samples": 3,
+      "max_total_cpu_percent_one_core": 36.55,
+      "max_total_memory_mib": 348.78
+    }
+  },
+  "verification": {
+    "commit": "f1e71fec683f0088387073d8d4f3724157a7fa64",
+    "ci_run": "https://github.com/Wid4er/CC-DASRadio/actions/runs/52169153562",
+    "cd_run": "https://github.com/Wid4er/CC-DASRadio/actions/runs/52169472046",
+    "location": "spaincentral",
+    "vm_size": "Standard_B2als_v2",
+    "k6_version": "2.4.0",
+    "listener_limit_events": 294,
+    "health_without_postgres": 503,
+    "health_after_restart": 200,
+    "recovery_seconds_from_start": 2,
+    "discord_health": {
+      "status": "ok",
+      "gateway": "available",
+      "radio": "available"
+    },
+    "log_samples": [
+      {
+        "timestamp": "2026-12-27T20:56:48.277830+00:00",
+        "level": "info",
+        "service": "radio-service",
+        "event": "http_request",
+        "message": "HTTP request",
+        "method": "GET",
+        "route": "/health",
+        "status": 200,
+        "duration_ms": 11.549
+      },
+      {
+        "timestamp": "2026-12-27T20:56:46.256Z",
+        "level": "error",
+        "service": "web-service",
+        "event": "http_request",
+        "method": "GET",
+        "route": "/health",
+        "status": 503,
+        "duration_ms": 4.227
+      },
+      {
+        "timestamp": "2026-12-27T20:51:22.188Z",
+        "level": "info",
+        "service": "discord-service",
+        "event": "commands_ready"
+      }
+    ],
+    "post_fault_smoke": {
+      "http_reqs": {
+        "count": 32,
+        "rate": 2.4057505220681805
+      },
+      "http_req_duration": {
+        "p(95)": 43.92490444999999,
+        "p(99)": 53.87433587000001,
+        "max": 56.275355,
+        "avg": 21.36244009375,
+        "med": 18.1570705
+      },
+      "http_req_failed": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 32
+      },
+      "http_5xx": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 32
+      },
+      "network_errors": {
+        "passes": 0,
+        "fails": 32,
+        "rate": 0
+      },
+      "checks": {
+        "rate": 1,
+        "passes": 34,
+        "fails": 0
+      }
+    }
+  }
+}
