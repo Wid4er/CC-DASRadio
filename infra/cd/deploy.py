@@ -37,7 +37,7 @@ def release_bundle(images):
 
     bundle = io.BytesIO()
     with tarfile.open(fileobj=bundle, mode="w:gz") as archive:
-        for path in ("compose.yaml", "infra/compose.azure.yaml"):
+        for path in ("compose.yaml", "infra/compose.azure.yaml", "infra/Caddyfile"):
             archive.add(ROOT / path, arcname=path)
         member = tarfile.TarInfo("images.json")
         member.size = len(override)
@@ -58,6 +58,12 @@ def arm_request(url, token, body=None):
 
 def deploy(images, revision):
     environment = os.environ
+    dns_label = environment.get("PUBLIC_DNS_LABEL", "")
+    public_host = ""
+    if dns_label:
+        if not re.fullmatch(r"[a-z][a-z0-9-]{1,61}[a-z0-9]", dns_label):
+            raise ValueError("Invalid H5_PUBLIC_DNS_LABEL.")
+        public_host = f"{dns_label}.{environment['AZURE_LOCATION']}.cloudapp.azure.com"
     discord_enabled = environment.get("DISCORD_ENABLED", "")
     if discord_enabled not in ("", "true", "false"):
         raise ValueError("H4_DISCORD_ENABLED must be true or false.")
@@ -91,6 +97,7 @@ def deploy(images, revision):
             "parameters": [
                 {"name": "RELEASE_SHA", "value": revision},
                 {"name": "DISCORD_ENABLED", "value": discord_enabled or "false"},
+                {"name": "PUBLIC_HOST", "value": public_host},
                 {"name": "COMPOSE_BUNDLE", "value": release_bundle(images)},
             ],
             "protectedParameters": protected,
@@ -120,7 +127,7 @@ def deploy(images, revision):
         if state == "Succeeded" and view.get("exitCode") == 0:
             if f"H4_READY {revision}" not in output.splitlines():
                 raise RuntimeError("The VM did not confirm the requested release.")
-            return
+            return public_host
         if state in ("Failed", "Canceled", "TimedOut") or properties.get("provisioningState") == "Failed":
             stages = re.findall(r"^H4_(?:STAGE|ERROR) [a-z-]+$", output, re.MULTILINE)
             raise RuntimeError("Deployment on the VM failed. " + " | ".join(stages[-4:]))
@@ -134,9 +141,11 @@ def main():
         raise ValueError("Invalid release commit.")
     repository = os.environ["GITHUB_REPOSITORY"]
     images = read_images(Path(sys.argv[1]), repository, revision)
-    deploy(images, revision)
+    public_host = deploy(images, revision)
     summary = f"### Deployed `{revision}` in `{os.environ['AZURE_LOCATION']}`\n\n"
     summary += "PostgreSQL, API and web passed readiness checks.\n\n"
+    if public_host:
+        summary += f"Public HTTPS: https://{public_host}\n\n"
     summary += "".join(f"- `{image}`\n" for image in images.values())
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
         report.write(summary)

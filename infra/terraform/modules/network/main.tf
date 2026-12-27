@@ -42,6 +42,21 @@ resource "azurerm_network_security_group" "application" {
     destination_address_prefix = "*"
   }
 
+  dynamic "security_rule" {
+    for_each = var.public_web ? [true] : []
+    content {
+      name                       = "PublicWeb"
+      priority                   = 110
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_ranges    = ["80", "443"]
+      source_address_prefix      = "*"
+      destination_address_prefix = "*"
+    }
+  }
+
   security_rule {
     name                       = "DenyOtherInbound"
     priority                   = 4000

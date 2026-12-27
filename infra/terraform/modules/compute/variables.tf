@@ -5,4 +5,5 @@ variable "subnet_id" { type = string }
 variable "ssh_public_key" { type = string }
 variable "vm_size" { type = string }
 variable "ubuntu_image_version" { type = string }
+variable "public_dns_label" { type = string }
 variable "tags" { type = map(string) }

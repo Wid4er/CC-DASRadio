@@ -69,6 +69,30 @@ run "network_limits_inbound_and_private_egress" {
   }
 }
 
+run "public_web_exposes_only_http_and_https" {
+  command = plan
+  module { source = "./modules/network" }
+  variables {
+    name_prefix         = "test-h5"
+    location            = "spaincentral"
+    resource_group_name = "test-h5-rg"
+    admin_cidr          = "203.0.113.10/32"
+    public_web          = true
+    tags                = {}
+  }
+  assert {
+    condition = length([
+      for rule in azurerm_network_security_group.application.security_rule : rule
+      if rule.access == "Allow" && rule.direction == "Inbound" && rule.source_address_prefix == "*"
+      ]) == 1 && alltrue([
+      for rule in azurerm_network_security_group.application.security_rule :
+      rule.protocol == "Tcp" && toset(rule.destination_port_ranges) == toset(["80", "443"])
+      if rule.access == "Allow" && rule.direction == "Inbound" && rule.source_address_prefix == "*"
+    ])
+    error_message = "El modo publico solo debe abrir HTTP y HTTPS al exterior."
+  }
+}
+
 run "state_has_private_blobs_versioning_and_no_shared_key" {
   command = plan
   module { source = "./bootstrap" }

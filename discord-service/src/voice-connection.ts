@@ -4,6 +4,7 @@ import {
   VoiceConnectionStatus,
 } from "@discordjs/voice";
 import type { VoiceChannel } from "discord.js";
+import { log } from "./log.js";
 import { type VoiceLink, VoiceUserError } from "./shared-radio.js";
 import type { VoiceOutput } from "./voice-output.js";
 
@@ -26,7 +27,7 @@ export async function connectVoice(
     if (accepted && !intentional) onLost();
   });
   connection.on("error", () => {
-    console.error("Falló la conexión de voz de Discord.");
+    log("error", "voice_connection_failed");
     if (connection.state.status !== VoiceConnectionStatus.Destroyed)
       connection.destroy();
   });

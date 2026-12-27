@@ -1,3 +1,4 @@
+import { log } from "./log.js";
 import type { LivePlayback, RadioClient } from "./radio-client.js";
 
 export class VoiceUserError extends Error {}
@@ -88,9 +89,7 @@ export class SharedRadio {
       if (!this.sessions.size) this.stopAudio();
       // Si la API está caída, la concesión caduca sin crear una conexión fantasma permanente.
       await this.api.leave(this.stationId, session.listenerId).catch(() => {
-        console.error(
-          "No se pudo confirmar la salida; la conexión caducará en el proveedor.",
-        );
+        log("error", "listener_leave_failed");
       });
       return "Desconectado de este servidor. La emisora continúa si quedan otros oyentes.";
     });
@@ -186,9 +185,7 @@ export class SharedRadio {
       .catch(() => {
         this.retryAt = this.now() + 3000;
         if (this.now() - this.lastSuccess >= 10000) this.stopAudio();
-        console.error(
-          "No se pudo actualizar el audio de Discord; se volverá a consultar al proveedor.",
-        );
+        log("error", "playback_sync_failed");
       })
       .finally(() => {
         this.ticking = false;

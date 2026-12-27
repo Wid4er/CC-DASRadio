@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
+import { log } from "./log.mjs";
 import { RadioClient, RadioError } from "./radio-client.mjs";
 import { Station } from "./station.mjs";
 
@@ -97,6 +98,16 @@ export async function createWebService(radio, options = {}) {
   timer.unref();
   let shuttingDown = false;
   const server = createServer(async (request, response) => {
+    const started = performance.now();
+    let route = "unmatched";
+    response.once("finish", () => {
+      log(response.statusCode >= 500 ? "error" : "info", "http_request", {
+        method: request.method,
+        route,
+        status: response.statusCode,
+        duration_ms: Math.round((performance.now() - started) * 1000) / 1000,
+      });
+    });
     response.setHeader("X-Content-Type-Options", "nosniff");
     response.setHeader("Referrer-Policy", "no-referrer");
     response.setHeader("Cache-Control", "no-store");
@@ -125,13 +136,16 @@ export async function createWebService(radio, options = {}) {
         return json(403, { error: "Origen no permitido." });
       }
       if (request.method === "GET" && url.pathname === "/health") {
+        route = "/health";
         await radio.health();
         return json(200, { status: "ok" });
       }
       if (request.method === "GET" && url.pathname === "/api/state") {
+        route = "/api/state";
         return json(200, await station.status());
       }
       if (request.method === "POST" && url.pathname === "/api/listeners") {
+        route = "/api/listeners";
         return json(201, await station.join());
       }
       const listener =
@@ -139,6 +153,7 @@ export async function createWebService(radio, options = {}) {
           url.pathname,
         );
       if (listener && request.method === "POST") {
+        route = `/api/listeners/:id/${listener[2]}`;
         const state =
           listener[2] === "leave"
             ? await station.leave(listener[1])
@@ -147,6 +162,7 @@ export async function createWebService(radio, options = {}) {
       }
       const audio = /^\/api\/audio\/([1-9][0-9]*)$/.exec(url.pathname);
       if (audio && ["GET", "HEAD"].includes(request.method)) {
+        route = "/api/audio/:track";
         const id = url.searchParams.get("listener");
         if (!station.listeners.has(id))
           throw new RadioError(410, "listener_expired");
@@ -174,6 +190,7 @@ export async function createWebService(radio, options = {}) {
       }
       const asset = assets.get(url.pathname);
       if (asset && ["GET", "HEAD"].includes(request.method)) {
+        route = url.pathname;
         response.writeHead(200, { "Content-Type": asset.type });
         return response.end(request.method === "HEAD" ? undefined : asset.body);
       }
@@ -221,9 +238,7 @@ async function main() {
     stationId: Number(process.env.STATION_ID ?? 1),
   });
   const app = await createWebService(radio);
-  app.server.listen(port, "0.0.0.0", () =>
-    console.log(`CC-DASRadio web disponible en el puerto ${port}.`),
-  );
+  app.server.listen(port, "0.0.0.0", () => log("info", "listening", { port }));
   let closing = false;
   for (const signal of ["SIGINT", "SIGTERM"]) {
     process.once(signal, () => {
@@ -235,7 +250,7 @@ async function main() {
         .close()
         .then(() => process.exit(0))
         .catch(() => {
-          console.error("No se pudo guardar el último punto de reproducción.");
+          log("error", "shutdown_failed");
           process.exit(1);
         });
     });
@@ -244,9 +259,7 @@ async function main() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main().catch(() => {
-    console.error(
-      "No se pudo iniciar el cliente web. Revisa su configuración y la API.",
-    );
+    log("error", "startup_failed");
     process.exitCode = 1;
   });
 }

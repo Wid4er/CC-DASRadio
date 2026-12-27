@@ -1,5 +1,11 @@
 name: cc-dasradio
 
+x-container-logging: &container-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 x-radio-environment: &radio-environment
   POSTGRES_HOST: postgres
   POSTGRES_PORT: "5432"
@@ -10,6 +16,7 @@ x-radio-environment: &radio-environment
 
 services:
   postgres:
+    logging: *container-logging
     image: postgres:18-bookworm@sha256:afc7e2d441324c0388fa80c3d24f733b4194a4eb7f47dd8ee2b08eb1a24a647c
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-dasradio}
@@ -26,6 +33,7 @@ services:
       retries: 12
 
   radio-service:
+    logging: *container-logging
     image: cc-dasradio/radio-service:local
     build:
       context: ./radio-service
@@ -49,6 +57,7 @@ services:
       start_period: 10s
 
   discord-service:
+    logging: *container-logging
     profiles: ["discord"]
     image: cc-dasradio/discord-service:local
     build:
@@ -70,8 +79,15 @@ services:
         condition: service_healthy
     networks:
       - control
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 7s
+      retries: 12
+      start_period: 15s
 
   web-service:
+    logging: *container-logging
     image: cc-dasradio/web-service:local
     build:
       context: ./web-service

@@ -1,0 +1,18 @@
+{
+	admin off
+	servers {
+		protocols h1 h2
+	}
+	log {
+		format filter {
+			wrap json
+			fields {
+				request delete
+			}
+		}
+	}
+}
+
+{$PUBLIC_HOST} {
+	reverse_proxy web-service:8080
+}
