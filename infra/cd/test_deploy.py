@@ -44,7 +44,10 @@ class ImageReleaseTests(unittest.TestCase):
     def test_bundles_only_compose_configuration_and_pinned_images(self):
         archive = io.BytesIO(base64.b64decode(release_bundle(self.images)))
         with tarfile.open(fileobj=archive, mode="r:gz") as release:
-            self.assertEqual(set(release.getnames()), {"compose.yaml", "infra/compose.azure.yaml", "images.json"})
+            self.assertEqual(
+                set(release.getnames()),
+                {"compose.yaml", "infra/compose.azure.yaml", "infra/Caddyfile", "images.json"},
+            )
             with release.extractfile("images.json") as config:
                 services = json.load(config)["services"]
             self.assertEqual(services["postgres"], {"restart": "unless-stopped"})

@@ -60,6 +60,7 @@ jobs:
           TF_VAR_ssh_public_key: ${{ secrets.H4_SSH_PUBLIC_KEY }}
           TF_VAR_vm_size: ${{ vars.H4_VM_SIZE }}
           TF_VAR_ubuntu_image_version: ${{ vars.H4_UBUNTU_IMAGE_VERSION }}
+          TF_VAR_public_dns_label: ${{ vars.H5_PUBLIC_DNS_LABEL }}
           TF_STATE_ACCOUNT: ${{ vars.H4_TF_STATE_ACCOUNT }}
           TF_IN_AUTOMATION: 'true'
         shell: bash
@@ -116,6 +117,7 @@ jobs:
           SERVICE_TOKEN: ${{ secrets.H4_SERVICE_TOKEN }}
           DISCORD_ENABLED: ${{ vars.H4_DISCORD_ENABLED }}
           DISCORD_TOKEN: ${{ vars.H4_DISCORD_ENABLED == 'true' && secrets.DISCORD_TOKEN || '' }}
+          PUBLIC_DNS_LABEL: ${{ vars.H5_PUBLIC_DNS_LABEL }}
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$RELEASE_SHA"
           python3 infra/cd/deploy.py "$RUNNER_TEMP/ci-digests"

@@ -161,6 +161,10 @@ export class RadioClient {
     );
   }
 
+  async health(): Promise<void> {
+    await this.request("/health");
+  }
+
   async join(stationId: number) {
     const value = await this.request(
       `/api/v1/stations/${stationId}/listeners`,

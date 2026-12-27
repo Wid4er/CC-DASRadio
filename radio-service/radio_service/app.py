@@ -3,10 +3,11 @@ import logging
 import secrets
 import uuid
 from contextlib import asynccontextmanager, suppress
+from time import perf_counter
 from typing import Annotated, Literal
 
 import psycopg
-from fastapi import APIRouter, Depends, FastAPI, Path
+from fastapi import APIRouter, Depends, FastAPI, Path, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -75,7 +76,24 @@ def create_app(settings: Settings | None = None):
                 await timer
             await asyncio.to_thread(controller.close)
 
-    app = FastAPI(title="CC-DASRadio", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="CC-DASRadio", version="1.0.0", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def log_request(request: Request, call_next):
+        started = perf_counter()
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+            return response
+        finally:
+            logger.log(logging.ERROR if status >= 500 else logging.INFO, "HTTP request", extra={
+                "event": "http_request",
+                "method": request.method,
+                "route": getattr(request.scope.get("route"), "path", "unmatched"),
+                "status": status,
+                "duration_ms": round((perf_counter() - started) * 1000, 3),
+            })
 
     def authenticate(
         credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(security)],
@@ -87,6 +105,8 @@ def create_app(settings: Settings | None = None):
 
     @app.exception_handler(RadioError)
     async def radio_error_handler(_request, error):
+        if error.status >= 500:
+            logger.warning("Radio unavailable: %s", error.code)
         return error_response(error.status, error.code, error.message)
 
     @app.exception_handler(RequestValidationError)

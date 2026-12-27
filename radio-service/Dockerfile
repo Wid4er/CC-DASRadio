@@ -17,7 +17,7 @@ COPY --from=dependencies /opt/venv /opt/venv
 COPY --chown=app:app radio_service ./radio_service
 USER 10001:10001
 EXPOSE 8000
-CMD ["python", "-m", "uvicorn", "radio_service.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "radio_service.server"]
 
 FROM application AS test
 USER 0

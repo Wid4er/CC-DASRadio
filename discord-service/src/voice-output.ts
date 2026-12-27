@@ -9,6 +9,7 @@ import {
   NoSubscriberBehavior,
   StreamType,
 } from "@discordjs/voice";
+import { log } from "./log.js";
 import type { AudioOutput } from "./shared-radio.js";
 
 export class VoiceOutput implements AudioOutput {
@@ -20,7 +21,7 @@ export class VoiceOutput implements AudioOutput {
   constructor(noSubscriber = NoSubscriberBehavior.Pause) {
     this.player = createAudioPlayer({ behaviors: { noSubscriber } });
     this.player.on("error", (error) => {
-      console.error("Falló el recurso de audio de Discord.");
+      log("error", "voice_audio_failed");
       if (error.resource === this.resource) this.stop();
     });
   }

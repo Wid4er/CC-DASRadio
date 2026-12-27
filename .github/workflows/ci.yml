@@ -50,6 +50,14 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Validate Compose
         run: docker compose -f compose.yaml -f compose.test.yaml config --quiet
+      - name: Validate public Azure gateway configuration
+        env:
+          IMAGE_REVISION: ${{ github.sha }}
+          PUBLIC_HOST: example.invalid
+        run: |
+          docker compose -f compose.yaml -f infra/compose.azure.yaml --profile public config --quiet
+          docker compose -f compose.yaml -f infra/compose.azure.yaml --profile public \
+            run --rm --no-deps gateway caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: Validate Azure deployment scripts
         run: |
           bash -n infra/cd/release.sh
@@ -67,6 +75,15 @@ jobs:
         run: docker compose -f compose.yaml -f compose.test.yaml run --build --rm radio-tests
       - name: Start API and check readiness
         run: docker compose up -d --wait web-service
+      - name: Verify structured application logs
+        run: |
+          set -o pipefail
+          docker compose logs --no-log-prefix radio-service web-service | python3 -c '
+          import json, sys
+          records = [json.loads(line) for line in sys.stdin if line.strip()]
+          services = {r["service"] for r in records if r["event"] == "http_request" and r["status"] == 200}
+          assert services == {"radio-service", "web-service"}, services
+          '
       - name: Check Discord service to API communication without a Discord token
         run: docker compose run --rm --no-deps discord-service node dist/check-api.js
       - name: Check provider audio to Opus without connecting to Discord

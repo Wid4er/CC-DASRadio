@@ -36,6 +36,16 @@ variable "admin_cidr" {
   }
 }
 
+variable "public_dns_label" {
+  description = "Etiqueta DNS de Azure que habilita el acceso publico HTTP/HTTPS a la web."
+  type        = string
+  default     = ""
+  validation {
+    condition     = var.public_dns_label == "" || can(regex("^[a-z][a-z0-9-]{1,61}[a-z0-9]$", var.public_dns_label))
+    error_message = "Usa una etiqueta DNS valida de Azure o deja el valor vacio."
+  }
+}
+
 variable "ssh_public_key" {
   description = "Solo la clave publica SSH; la privada se custodia en GitHub Secrets."
   type        = string

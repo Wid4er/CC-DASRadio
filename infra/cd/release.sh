@@ -8,6 +8,7 @@ umask 077
 export POSTGRES_PASSWORD SERVICE_TOKEN
 export IMAGE_REVISION="$RELEASE_SHA"
 export SEED_DEMO=true
+export PUBLIC_HOST="${PUBLIC_HOST:-}"
 
 profile=()
 if [[ ${DISCORD_ENABLED:-} == true ]]; then
@@ -16,6 +17,11 @@ if [[ ${DISCORD_ENABLED:-} == true ]]; then
   profile=(--profile discord)
 else
   unset DISCORD_TOKEN
+fi
+export POSTGRES_DATA_DIR=/srv/dasradio/data/postgres
+if [[ -n "$PUBLIC_HOST" ]]; then
+  profile+=(--profile public)
+  POSTGRES_DATA_DIR=/srv/dasradio/data/postgres-public
 fi
 
 # Keep the deployment state on the system disk and verify the database mount.
@@ -28,6 +34,13 @@ install -d -m 0700 "$root"
 exec 9>"$root/deploy.lock"
 flock -w 30 9
 previous=$(readlink "$root/current" || true)
+previous_host=''
+if [[ -f "$root/public-host" ]]; then previous_host=$(cat "$root/public-host"); fi
+if [[ -n "$previous" && "$previous_host" != "$PUBLIC_HOST" ]]; then
+  echo 'H4_ERROR deployment-mode'
+  exit 1
+fi
+mkdir -p -m 0700 "$POSTGRES_DATA_DIR"
 release=$(mktemp -d "$root/$RELEASE_SHA.XXXXXXXX")
 printf '%s' "$COMPOSE_BUNDLE" | base64 --decode | tar -xz -C "$release"
 
@@ -57,9 +70,9 @@ for image in "${image_refs[@]}"; do
   fi
 done
 
-# Cloud-init creates this mount directory as root:root with mode 0700.
+# Fresh mount directories are root:root with mode 0700.
 # PostgreSQL 18 needs to traverse the parent of its versioned PGDATA.
-if [[ $(stat -c '%u' /srv/dasradio/data/postgres) == 0 ]]; then
+if [[ $(stat -c '%u' "$POSTGRES_DATA_DIR") == 0 ]]; then
   echo 'H4_STAGE database-directory'
   if ! compose_release "$release" run -T --rm --no-deps --pull never --user 0:0 \
       --entrypoint chown postgres postgres:postgres /var/lib/postgresql >/dev/null 2>&1; then
@@ -84,10 +97,33 @@ if ! start_release "$release"; then
   fi
   exit 1
 fi
+
+if [[ -n "$PUBLIC_HOST" ]]; then
+  echo 'H4_STAGE public-https'
+  https_ready=false
+  for attempt in {1..18}; do
+    if curl --fail --silent --max-time 5 --resolve "$PUBLIC_HOST:443:127.0.0.1" \
+        "https://$PUBLIC_HOST/health" >/dev/null; then
+      https_ready=true
+      break
+    fi
+    sleep 5
+  done
+  if [[ "$https_ready" != true ]]; then
+    echo 'H4_ERROR public-https'
+    if [[ -n "$previous" ]] && start_release "$previous"; then
+      echo 'H4_STAGE rolled-back'
+    elif [[ -n "$previous" ]]; then
+      echo 'H4_ERROR rollback'
+    fi
+    exit 1
+  fi
+fi
 if [[ ${DISCORD_ENABLED:-} != true ]]; then
   compose_release "$release" --profile discord stop discord-service >/dev/null 2>&1
 fi
 
+printf '%s\n' "$PUBLIC_HOST" > "$root/public-host"
 ln -s "$release" "$release/current"
 mv -Tf "$release/current" "$root/current"
 echo "H4_READY $RELEASE_SHA"

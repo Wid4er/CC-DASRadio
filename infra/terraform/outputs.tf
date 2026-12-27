@@ -10,6 +10,10 @@ output "public_ip" {
   value = module.compute.public_ip
 }
 
+output "public_web_url" {
+  value = var.public_dns_label != "" ? "https://${var.public_dns_label}.${var.location}.cloudapp.azure.com" : null
+}
+
 output "ssh_command" {
   description = "Usar una clave privada disponible mediante el proceso autorizado, nunca desde Terraform."
   value       = "ssh dasradio@${module.compute.public_ip}"

@@ -4,6 +4,7 @@ resource "azurerm_public_ip" "radio" {
   resource_group_name = var.resource_group_name
   allocation_method   = "Static"
   sku                 = "Standard"
+  domain_name_label   = var.public_dns_label != "" ? var.public_dns_label : null
   tags                = var.tags
 }
 
