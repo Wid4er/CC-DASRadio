@@ -48,3 +48,16 @@ Para verificar la entrega, registrar el enlace a una CI de `main` con sus imáge
 La comprobación de residencia cubre la VM, sus discos y la cuenta de estado en `spaincentral` (Madrid, España). Registrar sus regiones, la redundancia local del almacenamiento y el montaje de PostgreSQL. Azure opera el centro de datos y la infraestructura subyacente. El proyecto configura identidades, reglas de red, sistema invitado, acceso a datos y retención. GHCR aloja imágenes de aplicación y Actions conserva metadatos de ejecución y digests. Discord es un servicio externo y queda fuera de la prueba de residencia del laboratorio. Usar datos sintéticos y guardar únicamente evidencias revisadas, sin credenciales ni datos de cuenta innecesarios. [Regiones de Azure](https://learn.microsoft.com/en-us/azure/reliability/regions-list?tabs=europe)
 
 Al cerrar un laboratorio temporal, desactivar `H4_CD_ENABLED` y comprobar que terminaron las ejecuciones en curso. Conservar evidencia y los datos autorizados, revisar el plan de destrucción y retirar la carga, las identidades de H4 y el backend en ese orden. El disco de la carga se elimina con Terraform. Confirmar después el inventario real y los estados finales.
+
+## Resultados del laboratorio
+
+| Comprobación | Resultado |
+| --- | --- |
+| Publicación desde `main` | Validación de aplicación y Terraform correctas. Tres imágenes en GHCR y sus digests asociados al commit `c810547dfaf9`. [CI de main](https://github.com/Wid4er/CC-DASRadio/actions/runs/52156759481) |
+| Despliegue en Azure | Auditoría con código `0` y despliegue confirmado por Managed Run Command. La web y la API quedaron saludables con el disco montado y PostgreSQL operativo. [CD de despliegue](https://github.com/Wid4er/CC-DASRadio/actions/runs/52157105920/attempts/2) |
+| Prueba funcional | Dos oyentes web compartieron la emisión. La prueba leyó audio de demostración por HTTP y verificó la salida de los oyentes. Se insertó un marcador de prueba en PostgreSQL para comprobar la persistencia tras la siguiente actualización. |
+| Deriva real | Se cambió solo la etiqueta `reconciler` de la VM de `desired` a `manual-change`. La auditoría devolvió `2` y se omitió el despliegue. [CD bloqueado](https://github.com/Wid4er/CC-DASRadio/actions/runs/52157105920/attempts/3) |
+| Reconciliación | El operador aplicó un plan revisado con una actualización de la etiqueta, cero altas y cero bajas. La siguiente auditoría de Terraform devolvió `0`. |
+| Residencia e IAM | El inventario real registró la carga y el backend en `spaincentral`. El backend informó `Standard_LRS`. Se comprobó el alcance real de las tres asignaciones de rol y los dos permisos de Managed Run Command de la identidad de despliegue. |
+
+El [seguimiento del Hito 4](https://github.com/Wid4er/CC-DASRadio/issues/26) enlaza los resultados finales de actualización, persistencia y retirada. Las ejecuciones y consultas de evidencia se realizaron con asistencia de Codex.
